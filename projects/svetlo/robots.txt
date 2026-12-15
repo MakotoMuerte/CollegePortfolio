@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://sokolov-psy-demo.vercel.app/sitemap.xml
+Host: sokolov-psy-demo.vercel.app

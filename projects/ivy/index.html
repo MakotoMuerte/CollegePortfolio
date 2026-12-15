@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#a8c5d1" />
+  <title>АЙВИ — ИИ-помощник, который общается с клиентами за вас</title>
+  <meta name="description" content="АЙВИ — умный ИИ-помощник для вашего сайта. Отвечает клиентам 24/7, обучается на ваших данных и доводит посетителей до заявки. Внедрение за 3 дня." />
+
+  <!-- Прелоадер: inline-стили, чтобы перекрыть «голую» страницу до загрузки внешнего CSS (Правило 5.1) -->
+  <style>
+    .preloader{position:fixed;inset:0;z-index:9999;background:#a8c5d1;color:#0a2c47;
+      display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;
+      transition:opacity .6s ease}
+    .preloader.is-hidden{opacity:0;pointer-events:none}
+    .preloader__logo{font:800 26px/1 system-ui,sans-serif;letter-spacing:.14em}
+    .preloader__bar{width:180px;height:3px;border-radius:3px;background:rgba(10,44,71,.18);overflow:hidden}
+    .preloader__fill{height:100%;width:0%;background:#0a2c47;border-radius:3px;transition:width .2s ease}
+    html.is-loading,html.is-loading body{overflow:hidden}
+  </style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a2c47'/%3E%3Crect x='8' y='11' width='16' height='13' rx='4' fill='none' stroke='%23a8c5d1' stroke-width='2'/%3E%3Cpath d='M16 6v3' stroke='%23a8c5d1' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='5' r='1.7' fill='%23a8c5d1'/%3E%3Ccircle cx='13' cy='17' r='1.8' fill='%23a8c5d1'/%3E%3Ccircle cx='19' cy='17' r='1.8' fill='%23a8c5d1'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="preloader" id="preloader">
+    <div class="preloader__logo">АЙВИ</div>
+    <div class="preloader__bar"><div class="preloader__fill" id="preloader-fill"></div></div>
+  </div>
+
+  <!-- ==================== ШАПКА ==================== -->
+  <header class="nav" id="nav">
+    <div class="nav__pill">
+      <a href="#" class="nav__logo"><span class="nav__dot"></span> АЙВИ</a>
+      <nav class="nav__links">
+        <a href="#chat">Диалог</a>
+        <a href="#cards">Возможности</a>
+        <a href="#features">Как работает</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a href="#cta" class="nav__cta">Попробовать</a>
+    </div>
+  </header>
+
+  <!-- ==================== СЕКЦИЯ 1 — ГЕРОЙ ====================
+       Полный экран, голубой фон. При скролле контент «уезжает»
+       вглубь (scale + fade), а фон плавно светлеет к белому. -->
+  <section class="hero" id="hero">
+    <div class="hero__sticky">
+      <!-- Живое фоновое видео: робот парит и играет мимикой (Higgsfield Seedance 2.0) -->
+      <video class="hero__video" id="hero-video" autoplay muted loop playsinline
+             preload="auto" poster="assets/hero-poster.jpg">
+        <source src="assets/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="hero__content" id="hero-content">
+        <div class="hero__text">
+          <span class="hero__badge"><span class="hero__badge-dot"></span>Новая ИИ-модель для вашего сайта</span>
+          <h1 class="hero__title">АЙВИ<span class="hero__dot">.</span></h1>
+          <p class="hero__sub">Здесь, чтобы общаться с вашими клиентами — мгновенно и круглосуточно.</p>
+          <!-- печатная машинка: примеры вопросов, на которые отвечает АЙВИ -->
+          <div class="hero__tw">
+            <span class="hero__tw-label">Отвечает клиенту:</span>
+            <span class="hero__tw-line"><span id="tw"></span><span class="tw-cursor"></span></span>
+          </div>
+          <div class="hero__actions">
+            <a href="#cta" class="btn btn--primary">Подключить на сайт</a>
+            <a href="#chat" class="btn btn--ghost">Посмотреть в деле</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- плавающие реплики диалога вокруг робота -->
+      <div class="hero__bubbles" id="hero-bubbles" aria-hidden="true">
+        <div class="fbub fbub--in b1">Здравствуйте! А доставите к пятнице?</div>
+        <div class="fbub fbub--out b2">Да, успеваем 🚚 Оформить заказ?</div>
+        <div class="fbub fbub--in b3">Давайте! И скидку на два 🙌</div>
+      </div>
+
+      <div class="hero__scrollhint" id="scrollhint">
+        <span>листайте вниз</span>
+        <span class="hero__mouse"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== СЕКЦИЯ 2 — ЧАТ ====================
+       Карточка чата появляется (scale+fade), «прилипает» по центру
+       экрана на время скролла через зону, затем открепляется. -->
+  <section class="chat" id="chat">
+    <div class="chat__sticky">
+      <div class="chat__card" id="chat-card">
+        <div class="chat__head">
+          <span class="chat__avatar"></span>
+          <div class="chat__meta">
+            <strong>АЙВИ</strong>
+            <span class="chat__status">на связи — отвечает за 2 секунды</span>
+          </div>
+          <span class="chat__close" aria-hidden="true"></span>
+        </div>
+        <div class="chat__body">
+          <div class="bubble bubble--in" data-b="1">Здравствуйте! Подскажите, доставите заказ в Казань к пятнице?</div>
+          <div class="bubble bubble--out" data-b="2">Здравствуйте! Да, доставим 🚚 До Казани — 1–2 дня, если оформить сегодня до 18:00. Сориентировать по стоимости?</div>
+          <div class="bubble bubble--in" data-b="3">Да, и есть ли скидка на два комплекта?</div>
+          <div class="bubble bubble--out" data-b="4">На два комплекта действует −10%. Могу собрать заказ и прислать ссылку на оплату прямо сюда 👌</div>
+          <div class="bubble bubble--typing" data-b="5"><span></span><span></span><span></span></div>
+        </div>
+        <div class="chat__input">
+          <span class="chat__field">Напишите сообщение…</span>
+          <span class="chat__send"></span>
+        </div>
+      </div>
+      <p class="chat__caption" id="chat-caption">Так АЙВИ ведёт диалог — вежливо, по делу и всегда к заявке</p>
+    </div>
+  </section>
+
+  <!-- ==================== СЕКЦИЯ 3 — СТЕК КАРТОЧЕК ====================
+       Три пастельные карточки наезжают снизу и стопкой ложатся
+       друг на друга (position:sticky + растущий top + z-index). -->
+  <section class="cards" id="cards">
+    <div class="cards__intro">
+      <h2>Что умеет АЙВИ</h2>
+      <p>Не скрипт с кнопками, а живой собеседник, который реально помогает клиенту</p>
+    </div>
+
+    <article class="card card--blue" style="--i:0">
+      <div class="card__text">
+        <span class="card__num">01</span>
+        <h3>Отвечает мгновенно, 24/7</h3>
+        <p>Ни один вопрос не остаётся без ответа — ни ночью, ни в выходные, ни в наплыв.
+          АЙВИ подхватывает диалог за 2 секунды и держит клиента, пока тот «тёплый».</p>
+      </div>
+      <div class="card__img"><img src="assets/card-face.webp" alt="АЙВИ отвечает мгновенно" loading="lazy" /></div>
+    </article>
+
+    <article class="card card--yellow" style="--i:1">
+      <div class="card__text">
+        <span class="card__num">02</span>
+        <h3>Знает всё о вашем продукте</h3>
+        <p>Загрузите прайс, каталог, базу вопросов и регламенты — АЙВИ учится на ваших
+          данных и говорит голосом вашего бренда. Без «я не знаю, обратитесь к менеджеру».</p>
+      </div>
+      <div class="card__img"><img src="assets/card-body.webp" alt="АЙВИ знает всё о продукте" loading="lazy" /></div>
+    </article>
+
+    <article class="card card--green" style="--i:2">
+      <div class="card__text">
+        <span class="card__num">03</span>
+        <h3>Доводит до заявки</h3>
+        <p>Уточняет потребность, снимает возражения, собирает контакт и оформляет заказ —
+          прямо в диалоге. А сложные случаи аккуратно передаёт живому менеджеру.</p>
+      </div>
+      <div class="card__img"><img src="assets/card-think.webp" alt="АЙВИ доводит до заявки" loading="lazy" /></div>
+    </article>
+  </section>
+
+  <!-- ==================== СЕКЦИЯ 4 — ВОЗМОЖНОСТИ ====================
+       Обычная статичная секция. Две колонки: слева изображение,
+       справа список из четырёх пунктов. -->
+  <section class="features" id="features">
+    <div class="features__media">
+      <img src="assets/card-think.webp" alt="Как работает АЙВИ" loading="lazy" />
+    </div>
+    <div class="features__list">
+      <h2 class="features__title">Встраивается в вашу работу за 3 дня</h2>
+      <div class="feature">
+        <span class="feature__ico">◍</span>
+        <div>
+          <h4>Виджет на любой сайт</h4>
+          <p>Одна строка кода — и АЙВИ на Tilda, WordPress, Bitrix или самописном сайте. Настройка без программиста.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature__ico">⌥</span>
+        <div>
+          <h4>Обучение на ваших данных</h4>
+          <p>Каталог, документы, сайт, база вопросов — АЙВИ впитывает всё и отвечает точно по вашей специфике.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature__ico">⇄</span>
+        <div>
+          <h4>Передача менеджеру и в CRM</h4>
+          <p>Готовые заявки летят в Telegram, WhatsApp и amoCRM/Битрикс24. Сложный вопрос — плавно переключит на человека.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature__ico">◎</span>
+        <div>
+          <h4>Аналитика диалогов</h4>
+          <p>Видно, о чём спрашивают клиенты, где теряются и что мешает купить. АЙВИ становится умнее каждую неделю.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== СЕКЦИЯ 5 — FAQ ==================== -->
+  <section class="faq" id="faq">
+    <h2 class="faq__title">Частые вопросы</h2>
+    <div class="faq__list">
+      <details class="faq__item">
+        <summary>Чем АЙВИ лучше обычного чат-бота с кнопками?</summary>
+        <div class="faq__answer">Обычный бот работает по жёсткому сценарию и «ломается» на любом нестандартном вопросе. АЙВИ понимает живую речь, ведёт свободный диалог и отвечает по сути — как хорошо обученный менеджер.</div>
+      </details>
+      <details class="faq__item">
+        <summary>Сколько занимает внедрение?</summary>
+        <div class="faq__answer">В среднем 3 рабочих дня: день на сбор материалов, день на обучение и настройку под ваш бренд, день на тесты и запуск. Виджет ставится на сайт одной строкой кода.</div>
+      </details>
+      <details class="faq__item">
+        <summary>А если АЙВИ чего-то не знает?</summary>
+        <div class="faq__answer">Он честно уточнит детали у клиента и передаст диалог живому менеджеру, сохранив всю переписку. Никаких выдуманных ответов — только то, чему вы его научили.</div>
+      </details>
+      <details class="faq__item">
+        <summary>Куда попадают заявки и контакты?</summary>
+        <div class="faq__answer">Туда, где вам удобно: Telegram, WhatsApp, почта, amoCRM, Битрикс24 или ваша CRM. Настраиваем передачу под ваш процесс продаж.</div>
+      </details>
+      <details class="faq__item">
+        <summary>Данные клиентов в безопасности?</summary>
+        <div class="faq__answer">Да. Данные хранятся на серверах в РФ, обработка — по 152-ФЗ. Доступ к диалогам есть только у вас и назначенных сотрудников.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ==================== СЕКЦИЯ 6 — НИЖНИЙ ГЕРОЙ ====================
+       Полноэкранная секция. Пока — фото-заглушка (позже видео).
+       По центру заголовок и CTA. -->
+  <section class="cta" id="cta">
+    <img class="cta__bg" src="assets/bottom-hero.webp" alt="" aria-hidden="true" />
+    <div class="cta__inner">
+      <h2>Дайте АЙВИ поговорить<br />с вашими клиентами</h2>
+      <p>Бесплатный тест на 7 дней. Настроим под ваш бизнес и покажем первые диалоги уже в первый день.</p>
+      <a href="#" class="btn btn--light">Получить АЙВИ бесплатно</a>
+      <span class="cta__note">Без карты и обязательств — внедрение под ключ</span>
+    </div>
+  </section>
+
+  <!-- ==================== ФУТЕР ==================== -->
+  <footer class="footer">
+    <span class="footer__logo">АЙВИ</span>
+    <span class="footer__copy">ИИ-помощник для общения с клиентами — 2026</span>
+    <span class="footer__made">Демонстрационный проект</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

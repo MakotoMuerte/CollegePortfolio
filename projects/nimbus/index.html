@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIMBUS — ИИ-помощник для облачной инфраструктуры</title>
+  <meta name="description" content="NIMBUS — облачный ИИ-помощник для DevOps и инфраструктуры. Создавайте виртуальные машины, следите за метриками и находите ответы в документации простым языком. Новым пользователям — 4 000 ₽ бонусами." />
+  <meta name="theme-color" content="#06070e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231B4DFF'/%3E%3Cstop offset='1' stop-color='%236C4BFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 40a9 9 0 0 1 1.6-17.8 12 12 0 0 1 22.7 3.6A8 8 0 0 1 43 40z' fill='%23fff'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+
+  <!-- ============ ФОНОВАЯ АНИМАЦИЯ (Neon Deck, реагирует на мышь) ============ -->
+  <canvas id="bg-fx" aria-hidden="true"></canvas>
+  <div id="bg-fx-tint" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="#top" aria-label="NIMBUS — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1B4DFF" />
+                <stop offset="1" stop-color="#6C4BFF" />
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="11" fill="url(#brandGrad)" />
+            <path d="M12 26a5.5 5.5 0 0 1 1-10.9A7.3 7.3 0 0 1 27 17.3 4.9 4.9 0 0 1 26.5 26z" fill="#fff" />
+            <path d="M20.5 13.5l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#6C4BFF" />
+          </svg>
+        </span>
+        <span class="brand__word">NIMBUS</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Основная навигация">
+        <a href="#capabilities">Возможности</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#docs">Документация</a>
+        <a href="#community">Сообщество</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="#" class="btn btn--ghost btn--sm">Войти</a>
+        <a href="#cta" class="btn btn--primary btn--sm">Попробовать бесплатно</a>
+      </div>
+
+      <button class="nav__burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- mobile drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__panel">
+      <nav class="drawer__links" aria-label="Мобильная навигация">
+        <a href="#capabilities">Возможности</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#docs">Документация</a>
+        <a href="#community">Сообщество</a>
+      </nav>
+      <div class="drawer__actions">
+        <a href="#" class="btn btn--ghost">Войти</a>
+        <a href="#cta" class="btn btn--primary">Попробовать бесплатно</a>
+      </div>
+    </div>
+  </div>
+  <div class="drawer__scrim" id="scrim" hidden></div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+      <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy reveal" data-delay="0">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Облачный ИИ-помощник</span>
+          <h1 class="hero__title">ИИ-помощник, который&nbsp;упрощает работу в&nbsp;облаке</h1>
+          <p class="hero__sub">Новым пользователям — <strong>4 000&nbsp;₽ бонусами</strong> на облачные ресурсы. Спрашивайте простым языком, а NIMBUS подберёт команду, конфигурацию или нужный раздел документации.</p>
+          <div class="hero__cta">
+            <a href="#cta" class="btn btn--primary btn--lg">Попробовать бесплатно</a>
+            <a href="#demo" class="btn btn--ghost btn--lg">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              Смотреть демо
+            </a>
+          </div>
+          <ul class="hero__trust">
+            <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Без карты для старта</li>
+            <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Русскоязычная поддержка 24/7</li>
+          </ul>
+        </div>
+
+        <!-- console mockup -->
+        <div class="hero__console reveal" data-delay="150" id="demo">
+          <div class="console">
+            <div class="console__bar">
+              <span class="console__dot console__dot--r"></span>
+              <span class="console__dot console__dot--y"></span>
+              <span class="console__dot console__dot--g"></span>
+              <span class="console__title">nimbus — assistant</span>
+            </div>
+            <div class="console__body">
+              <div class="msg msg--user">
+                <div class="msg__avatar msg__avatar--user">Я</div>
+                <div class="msg__bubble">создай виртуальную машину под нагрузку</div>
+              </div>
+              <div class="msg msg--bot">
+                <div class="msg__avatar msg__avatar--bot" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2"><path d="M6 15a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.4 1.4A3.6 3.6 0 0 1 17 15z"/></svg>
+                </div>
+                <div class="msg__bubble msg__bubble--bot">
+                  <p class="msg__text" id="typeTarget"><span class="typewriter" id="typewriter"></span><span class="caret" id="caret"></span></p>
+                  <div class="cmd">
+                    <code>nimbus vm create --flavor c8.xlarge --autoscale on</code>
+                    <button class="cmd__btn" type="button" data-copy>Вставить</button>
+                  </div>
+                  <p class="msg__hint">Конфигурация подобрана под пиковую нагрузку. Автомасштабирование добавит узлы при росте трафика.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="console__glow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOGOS / STRIP ============ -->
+    <section class="marquee-wrap">
+      <div class="container marquee-intro">Работает поверх привычных инструментов вашей команды</div>
+      <div class="tech-row">
+        <span class="tech-pill">Kubernetes</span>
+        <span class="tech-pill">Terraform</span>
+        <span class="tech-pill">Prometheus</span>
+        <span class="tech-pill">Grafana</span>
+        <span class="tech-pill">Docker</span>
+        <span class="tech-pill">Ansible</span>
+        <span class="tech-pill">S3</span>
+      </div>
+    </section>
+
+    <!-- ============ CAPABILITIES ============ -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Возможности</span>
+          <h2 class="section__title">Быстрее, проще, эффективнее</h2>
+          <p class="section__lead">Пять сценариев, в которых NIMBUS берёт рутину на себя — от создания машин до контроля расходов.</p>
+        </div>
+
+        <div class="cap reveal" data-delay="100">
+          <div class="cap__tabs" role="tablist" aria-label="Возможности NIMBUS">
+            <button class="cap__tab is-active" role="tab" aria-selected="true" data-tab="0">
+              <span class="cap__tab-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              </span>
+              <span class="cap__tab-txt">Создание виртуальных машин</span>
+              <svg class="cap__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <button class="cap__tab" role="tab" aria-selected="false" data-tab="1">
+              <span class="cap__tab-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 15l4-4 4 3 8-8M20 8v4M20 8h-4"/></svg>
+              </span>
+              <span class="cap__tab-txt">Мониторинг</span>
+              <svg class="cap__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <button class="cap__tab" role="tab" aria-selected="false" data-tab="2">
+              <span class="cap__tab-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="11" cy="12" r="3"/><path d="M14 15l2.5 2.5"/></svg>
+              </span>
+              <span class="cap__tab-txt">Поиск по документации</span>
+              <svg class="cap__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <button class="cap__tab" role="tab" aria-selected="false" data-tab="3">
+              <span class="cap__tab-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H4z"/><path d="M8 10l3 2-3 2M13 15h4"/></svg>
+              </span>
+              <span class="cap__tab-txt">Co-pilot в консоли</span>
+              <svg class="cap__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <button class="cap__tab" role="tab" aria-selected="false" data-tab="4">
+              <span class="cap__tab-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.2c0-1 1.1-1.7 2.5-1.7s2.5.6 2.5 1.6M14.5 13.8c0 1-1.1 1.7-2.5 1.7s-2.5-.7-2.5-1.7"/></svg>
+              </span>
+              <span class="cap__tab-txt">Оптимизация затрат</span>
+              <svg class="cap__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+
+          <div class="cap__panels">
+            <!-- 0 -->
+            <div class="cap__panel is-active" role="tabpanel" data-panel="0">
+              <div class="cap__panel-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              </div>
+              <h3 class="cap__panel-title">Создание виртуальных машин</h3>
+              <p class="cap__panel-text">Подберёт конфигурацию под задачу или использует заданные параметры. Опишите нагрузку словами — NIMBUS предложит флейвор, диск и сеть, а после подтверждения развернёт машину.</p>
+              <ul class="cap__list">
+                <li>Подбор ресурсов под пиковую и среднюю нагрузку</li>
+                <li>Готовые шаблоны и повтор ваших прошлых конфигураций</li>
+                <li>Автомасштабирование по правилам</li>
+              </ul>
+            </div>
+            <!-- 1 -->
+            <div class="cap__panel" role="tabpanel" data-panel="1" hidden>
+              <div class="cap__panel-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5M4 15l4-4 4 3 8-8M20 8v4M20 8h-4"/></svg>
+              </div>
+              <h3 class="cap__panel-title">Мониторинг</h3>
+              <p class="cap__panel-text">Визуализирует метрики инфраструктуры и приложений на графиках. Спросите «как чувствует себя прод?» — и получите сводку по CPU, памяти, ошибкам и задержкам с понятными выводами.</p>
+              <ul class="cap__list">
+                <li>Единая панель по всем окружениям</li>
+                <li>Понятные объяснения аномалий</li>
+                <li>Подсказки, что проверить в первую очередь</li>
+              </ul>
+            </div>
+            <!-- 2 -->
+            <div class="cap__panel" role="tabpanel" data-panel="2" hidden>
+              <div class="cap__panel-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="11" cy="12" r="3"/><path d="M14 15l2.5 2.5"/></svg>
+              </div>
+              <h3 class="cap__panel-title">Поиск по документации</h3>
+              <p class="cap__panel-text">Мгновенно находит нужные разделы и отвечает по сути. Больше не нужно листать десятки страниц — задайте вопрос, а NIMBUS приведёт ответ и ссылку на первоисточник.</p>
+              <ul class="cap__list">
+                <li>Ответы со ссылкой на раздел документации</li>
+                <li>Примеры команд и конфигураций</li>
+                <li>Учитывает контекст вашего проекта</li>
+              </ul>
+            </div>
+            <!-- 3 -->
+            <div class="cap__panel" role="tabpanel" data-panel="3" hidden>
+              <div class="cap__panel-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v12H4z"/><path d="M8 10l3 2-3 2M13 15h4"/></svg>
+              </div>
+              <h3 class="cap__panel-title">Co-pilot в консоли</h3>
+              <p class="cap__panel-text">Подскажет нужную команду — останется только вставить. NIMBUS понимает намерение на естественном языке и превращает его в точный вызов CLI с нужными флагами.</p>
+              <ul class="cap__list">
+                <li>Готовая команда с объяснением флагов</li>
+                <li>Кнопка «Вставить» прямо в терминал</li>
+                <li>Предупреждает о рискованных операциях</li>
+              </ul>
+            </div>
+            <!-- 4 -->
+            <div class="cap__panel" role="tabpanel" data-panel="4" hidden>
+              <div class="cap__panel-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.2c0-1 1.1-1.7 2.5-1.7s2.5.6 2.5 1.6M14.5 13.8c0 1-1.1 1.7-2.5 1.7s-2.5-.7-2.5-1.7"/></svg>
+              </div>
+              <h3 class="cap__panel-title">Оптимизация затрат</h3>
+              <p class="cap__panel-text">Рассчитает потребление виртуальных машин и подскажет, где сэкономить. Найдёт простаивающие ресурсы, избыточные диски и предложит более выгодные конфигурации.</p>
+              <ul class="cap__list">
+                <li>Отчёт по расходам в разрезе проектов</li>
+                <li>Поиск неиспользуемых ресурсов</li>
+                <li>Рекомендации с оценкой экономии</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENEFITS ============ -->
+    <section class="section section--soft" id="benefits">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Почему NIMBUS</span>
+          <h2 class="section__title">Помощник, которому можно доверить облако</h2>
+          <p class="section__lead">Четыре принципа, на которых мы строим продукт.</p>
+        </div>
+
+        <div class="benefits">
+          <article class="benefit-card reveal" data-delay="0" data-glow>
+            <div class="benefit-card__ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Безопасность</h3>
+            <p>Действия проходят через ваши права доступа. Рискованные операции требуют подтверждения, а история команд остаётся под контролем.</p>
+          </article>
+          <article class="benefit-card reveal" data-delay="80" data-glow>
+            <div class="benefit-card__ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3>Контроль</h3>
+            <p>Ни одно изменение не применяется само. NIMBUS предлагает — решение всегда за инженером. Прозрачный аудит каждого шага.</p>
+          </article>
+          <article class="benefit-card reveal" data-delay="160" data-glow>
+            <div class="benefit-card__ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
+            </div>
+            <h3>Скорость</h3>
+            <p>Рутинные задачи — за секунды. Формулировка на естественном языке заменяет поиск команд, документации и примеров конфигураций.</p>
+          </article>
+          <article class="benefit-card reveal" data-delay="240" data-glow>
+            <div class="benefit-card__ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 21h8M12 17v4M4 4h16v10H4z"/><path d="M8 9h8M8 12h5"/></svg>
+            </div>
+            <h3>Удобство</h3>
+            <p>Единый интерфейс для консоли, метрик и документации. Спрашивайте простым языком — сложное объясним понятно.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROADMAP ============ -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Развитие</span>
+          <h2 class="section__title">Что уже умеет и что впереди</h2>
+          <p class="section__lead">Мы открыто делимся дорожной картой и развиваем продукт вместе с сообществом.</p>
+        </div>
+
+        <div class="roadmap">
+          <div class="roadmap__col reveal" data-delay="0">
+            <div class="roadmap__label roadmap__label--now">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+              Сегодня
+            </div>
+            <ul class="roadmap__list">
+              <li class="roadmap__item is-done">
+                <span class="roadmap__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <div><strong>Создание и настройка ВМ</strong><span>Подбор конфигурации на естественном языке</span></div>
+              </li>
+              <li class="roadmap__item is-done">
+                <span class="roadmap__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <div><strong>Мониторинг и метрики</strong><span>Графики и понятные сводки по инфраструктуре</span></div>
+              </li>
+              <li class="roadmap__item is-done">
+                <span class="roadmap__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <div><strong>Поиск по документации</strong><span>Ответы со ссылкой на первоисточник</span></div>
+              </li>
+              <li class="roadmap__item is-done">
+                <span class="roadmap__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <div><strong>Co-pilot в консоли</strong><span>Подсказка команд с кнопкой «Вставить»</span></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="roadmap__col reveal" data-delay="120">
+            <div class="roadmap__label roadmap__label--next">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              В будущем
+            </div>
+            <ul class="roadmap__list">
+              <li class="roadmap__item is-planned">
+                <span class="roadmap__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/></svg></span>
+                <div><strong>Автоматические сценарии</strong><span>Готовые плейбуки для типовых задач</span></div>
+              </li>
+              <li class="roadmap__item is-planned">
+                <span class="roadmap__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/></svg></span>
+                <div><strong>Прогноз инцидентов</strong><span>Предупреждение о проблемах до сбоя</span></div>
+              </li>
+              <li class="roadmap__item is-planned">
+                <span class="roadmap__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/></svg></span>
+                <div><strong>Командные роли и политики</strong><span>Тонкая настройка прав для помощника</span></div>
+              </li>
+              <li class="roadmap__item is-planned">
+                <span class="roadmap__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/></svg></span>
+                <div><strong>Интеграции с CI/CD</strong><span>Помощь прямо в пайплайнах сборки</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats-strip" id="stats">
+      <div class="container stats-strip__grid">
+        <div class="stat reveal" data-delay="0">
+          <div class="stat__num"><span class="count" data-to="4000" data-suffix=" ₽">0</span></div>
+          <div class="stat__label">бонус новым пользователям</div>
+        </div>
+        <div class="stat reveal" data-delay="80">
+          <div class="stat__num"><span class="count" data-to="5">0</span></div>
+          <div class="stat__label">сценариев автоматизации</div>
+        </div>
+        <div class="stat reveal" data-delay="160">
+          <div class="stat__num"><span class="count" data-to="24" data-suffix="/7">0</span></div>
+          <div class="stat__label">поддержка на русском</div>
+        </div>
+        <div class="stat reveal" data-delay="240">
+          <div class="stat__num"><span class="count" data-to="99.9" data-decimals="1" data-suffix="%">0</span></div>
+          <div class="stat__label">заявленный аптайм</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="docs">
+      <div class="container container--narrow">
+        <div class="section__head reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Вопросы и ответы</span>
+          <h2 class="section__title">Коротко о главном</h2>
+          <p class="section__lead">Если не нашли ответ — загляните в документацию или спросите в сообществе.</p>
+        </div>
+
+        <div class="faq reveal" data-delay="80">
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false">
+              <span>ИИ-помощник заменит DevOps-инженера?</span>
+              <span class="faq__plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq__a"><p>Нет. NIMBUS берёт на себя рутину и объясняет сложное простым языком, но финальные решения и ответственность остаются за инженером. Это помощник, а не замена команды.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false">
+              <span>Насколько это безопасно для нашей инфраструктуры?</span>
+              <span class="faq__plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq__a"><p>Помощник работает в рамках ваших прав доступа и ничего не меняет без подтверждения. Рискованные операции подсвечиваются, а все действия фиксируются в аудите.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false">
+              <span>Нужно ли переносить инфраструктуру в новое облако?</span>
+              <span class="faq__plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq__a"><p>Нет. NIMBUS работает поверх привычных инструментов — Kubernetes, Terraform, Prometheus и других. Ничего переносить не нужно, помощник встраивается в текущий процесс.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false">
+              <span>Как начать и сколько это стоит?</span>
+              <span class="faq__plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq__a"><p>Регистрация бесплатная, картой подтверждать старт не нужно. Новым пользователям начисляем 4 000 ₽ бонусами на облачные ресурсы — их хватит, чтобы попробовать все сценарии.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false">
+              <span>Поддерживает ли помощник русский язык?</span>
+              <span class="faq__plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq__a"><p>Да, NIMBUS понимает и отвечает на русском, а поддержка доступна 24/7. Можно писать так, как удобно вам — без строгого синтаксиса команд.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="cta-section" id="cta">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-panel__glow" aria-hidden="true"></div>
+          <div class="cta-panel__content">
+            <h2 class="cta-panel__title">Создавайте инфраструктуру с новым членом команды</h2>
+            <p class="cta-panel__sub">Подключите NIMBUS за пару минут и получите 4 000 ₽ бонусами на облачные ресурсы.</p>
+            <div class="cta-panel__actions">
+              <a href="#" class="btn btn--white btn--lg">Попробовать бесплатно</a>
+              <a href="#community" class="cta-panel__link">
+                Сообщество тестировщиков
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="community">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="NIMBUS — на главную">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="30" height="30">
+              <rect width="40" height="40" rx="11" fill="url(#brandGrad)" />
+              <path d="M12 26a5.5 5.5 0 0 1 1-10.9A7.3 7.3 0 0 1 27 17.3 4.9 4.9 0 0 1 26.5 26z" fill="#fff" />
+            </svg>
+          </span>
+          <span class="brand__word">NIMBUS</span>
+        </a>
+        <p class="footer__tag">ИИ-помощник для облачной инфраструктуры. Простым языком — о сложном.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Продукт">
+        <h4>Продукт</h4>
+        <a href="#capabilities">Возможности</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#roadmap">Дорожная карта</a>
+        <a href="#demo">Демо</a>
+      </nav>
+      <nav class="footer__col" aria-label="Ресурсы">
+        <h4>Ресурсы</h4>
+        <a href="#docs">Документация</a>
+        <a href="#docs">Вопросы и ответы</a>
+        <a href="#community">Сообщество</a>
+        <a href="#">Статус сервисов</a>
+      </nav>
+      <nav class="footer__col" aria-label="Компания">
+        <h4>Компания</h4>
+        <a href="#">О проекте</a>
+        <a href="#">Контакты</a>
+        <a href="mailto:hello@nimbus.demo">hello@nimbus.demo</a>
+        <a href="#">Политика конфиденциальности</a>
+      </nav>
+    </div>
+    <div class="container footer__bottom">
+      <span>Демонстрационный проект — ANIMA</span>
+      <span>© 2026 NIMBUS. Все материалы вымышлены и созданы для портфолио.</span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

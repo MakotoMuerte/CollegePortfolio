@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" />
+
+<title>СВЕТЛО — подбор психолога онлайн. Первая сессия со скидкой</title>
+<meta name="description" content="СВЕТЛО — сервис онлайн-психотерапии. Подберём проверенного психолога под ваш запрос за 24 часа: тревога, отношения, выгорание, самооценка. Онлайн, из любого места. Первая замена — бесплатно." />
+<meta name="keywords" content="психолог онлайн, подбор психолога, онлайн-психотерапия, консультация психолога, тревога, выгорание, отношения" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://sokolov-psy-demo.vercel.app/" />
+
+<meta property="og:title" content="СВЕТЛО — подбор психолога онлайн" />
+<meta property="og:description" content="Подберём проверенного психолога под ваш запрос за 24 часа. Онлайн, из любого места." />
+<meta property="og:image" content="https://sokolov-psy-demo.vercel.app/assets/img/psych/p1.jpg" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sokolov-psy-demo.vercel.app/" />
+<meta property="og:site_name" content="СВЕТЛО" />
+<meta property="og:locale" content="ru_RU" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://sokolov-psy-demo.vercel.app/assets/img/psych/p1.jpg" />
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": "https://sokolov-psy-demo.vercel.app/#org", "name": "СВЕТЛО", "description": "Сервис подбора психологов и онлайн-психотерапии.", "url": "https://sokolov-psy-demo.vercel.app/", "image": "https://sokolov-psy-demo.vercel.app/assets/img/psych/p1.jpg" },
+    { "@type": "Service", "@id": "https://sokolov-psy-demo.vercel.app/#service", "name": "Онлайн-подбор психолога", "serviceType": "Психологические консультации онлайн", "areaServed": { "@type": "Country", "name": "Россия" }, "provider": { "@id": "https://sokolov-psy-demo.vercel.app/#org" }, "availableLanguage": "ru" },
+    { "@type": "FAQPage", "mainEntity": [
+      { "@type": "Question", "name": "Как вы подбираете психолога?", "acceptedAnswer": { "@type": "Answer", "text": "Вы заполняете короткую анкету о запросе. В течение 24 часов мы предлагаем 2–3 подходящих специалиста, из которых вы выбираете своего." } },
+      { "@type": "Question", "name": "Что если психолог не подошёл?", "acceptedAnswer": { "@type": "Answer", "text": "Первая замена специалиста — бесплатно. Мы подберём другого психолога без потери оплаченных сессий." } }
+    ] }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<header class="nav" id="nav">
+  <div class="nav__wrap">
+    <a href="#top" class="nav__logo">СВЕТЛО</a>
+    <nav class="nav__menu" aria-label="Основная навигация">
+      <a href="#how">Как это работает</a>
+      <a href="#psy">Психологи</a>
+      <a href="#help">С чем помогаем</a>
+      <a href="#why">Почему мы</a>
+    </nav>
+    <a href="#cta" class="btn btn--primary btn--sm nav__cta">Подобрать психолога</a>
+    <button class="nav__burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+  </div>
+  <nav class="nav__drawer" id="drawer" aria-hidden="true">
+    <a href="#how">Как это работает</a>
+    <a href="#psy">Психологи</a>
+    <a href="#help">С чем помогаем</a>
+    <a href="#why">Почему мы</a>
+    <a href="#cta" class="btn btn--primary">Подобрать психолога</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto" poster="assets/img/bg_meadow_meditation.webp">
+        <source src="assets/video/meadow_desktop.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__scrim"></div>
+    </div>
+    <div class="hero__wrap">
+      <div class="hero__copy">
+        <p class="hero__eyebrow reveal">Сервис онлайн-психотерапии</p>
+        <h1 class="hero__title reveal" data-d="1">Консультации с&nbsp;психологом онлайн:<br><span class="accent">станет светлее</span></h1>
+        <div class="hero__tabs reveal" data-d="2" role="tablist">
+          <button class="tab is-active" type="button">Для себя</button>
+          <button class="tab" type="button">Для двоих</button>
+          <button class="tab" type="button">Для ребёнка</button>
+        </div>
+        <p class="hero__meta reveal" data-d="3">~50 минут&nbsp;&nbsp;—&nbsp;&nbsp;от&nbsp;<b>3&nbsp;150&nbsp;₽</b>&nbsp;&nbsp;—&nbsp;&nbsp;первая замена бесплатно</p>
+        <div class="hero__cta reveal" data-d="4">
+          <a href="#cta" class="btn btn--primary btn--lg">Подобрать психолога</a>
+          <a href="#how" class="btn btn--ghost btn--lg">Как это работает</a>
+        </div>
+        <span class="hero__badge reveal" data-d="4"><span class="dot"></span>онлайн из любого места&nbsp;—&nbsp;с любого устройства</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS ═══ -->
+  <section class="stats">
+    <div class="wrap stats__grid">
+      <div class="stat reveal"><b><span data-count="128">0</span>&nbsp;000+</b><span>консультаций проведено</span></div>
+      <div class="stat reveal" data-d="1"><b><span data-count="640">0</span></b><span>проверенных психологов</span></div>
+      <div class="stat reveal" data-d="2"><b><span data-count="24">0</span>&nbsp;ч</b><span>на подбор специалиста</span></div>
+      <div class="stat reveal" data-d="3"><b><span data-count="96">0</span>%</b><span>возвращаются на&nbsp;вторую сессию</span></div>
+    </div>
+  </section>
+
+  <!-- ═══ HOW ═══ -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">Как это работает</p>
+        <h2 class="h2">Три шага&nbsp;— и&nbsp;вы&nbsp;на&nbsp;первой сессии</h2>
+        <p class="lead">Мы&nbsp;берём подбор на&nbsp;себя. Вам остаётся выбрать удобное время и&nbsp;прийти на&nbsp;встречу.</p>
+      </div>
+      <div class="how__grid">
+        <article class="how__card reveal">
+          <span class="how__num">1</span>
+          <h3>Короткая анкета</h3>
+          <p>Расскажете о&nbsp;запросе и&nbsp;предпочтениях&nbsp;— пара минут, без сложных тестов.</p>
+        </article>
+        <article class="how__card reveal" data-d="1">
+          <span class="how__num">2</span>
+          <h3>Подбор за&nbsp;24&nbsp;часа</h3>
+          <p>Предложим 2–3&nbsp;психолога, которые подходят именно под вашу ситуацию.</p>
+        </article>
+        <article class="how__card reveal" data-d="2">
+          <span class="how__num">3</span>
+          <h3>Первая сессия онлайн</h3>
+          <p>Видеосессия в&nbsp;удобное время. Не&nbsp;подошёл&nbsp;— бесплатно заменим.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PSYCHOLOGISTS ═══ -->
+  <section class="section section--soft" id="psy">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">Наши психологи</p>
+        <h2 class="h2">Проверенные специалисты</h2>
+        <p class="lead">Каждый психолог проходит отбор: диплом, супервизии и&nbsp;живое собеседование. Показываем несколько&nbsp;— в&nbsp;сервисе их&nbsp;больше.</p>
+      </div>
+      <div class="psy__grid">
+        <article class="psy-card reveal">
+          <div class="psy-card__ph"><picture><source srcset="assets/img/psych/p1.webp" type="image/webp"><img src="assets/img/psych/p1.jpg" alt="Психолог Анна Ковалёва" loading="lazy" width="600" height="800"></picture></div>
+          <div class="psy-card__b">
+            <p class="psy-card__name">Анна Ковалёва</p>
+            <p class="psy-card__spec">Тревога и панические атаки — КПТ</p>
+            <div class="psy-card__foot"><span class="psy-card__exp">8 лет</span><a href="#cta" class="psy-card__link">Записаться</a></div>
+          </div>
+        </article>
+        <article class="psy-card reveal" data-d="1">
+          <div class="psy-card__ph"><picture><source srcset="assets/img/psych/p2.webp" type="image/webp"><img src="assets/img/psych/p2.jpg" alt="Психолог Сергей Орлов" loading="lazy" width="600" height="800"></picture></div>
+          <div class="psy-card__b">
+            <p class="psy-card__name">Сергей Орлов</p>
+            <p class="psy-card__spec">Отношения и кризисы — Гештальт</p>
+            <div class="psy-card__foot"><span class="psy-card__exp">12 лет</span><a href="#cta" class="psy-card__link">Записаться</a></div>
+          </div>
+        </article>
+        <article class="psy-card reveal" data-d="2">
+          <div class="psy-card__ph"><picture><source srcset="assets/img/psych/p3.webp" type="image/webp"><img src="assets/img/psych/p3.jpg" alt="Психолог Марина Лебедева" loading="lazy" width="600" height="800"></picture></div>
+          <div class="psy-card__b">
+            <p class="psy-card__name">Марина Лебедева</p>
+            <p class="psy-card__spec">Самооценка и выгорание — Схема-терапия</p>
+            <div class="psy-card__foot"><span class="psy-card__exp">10 лет</span><a href="#cta" class="psy-card__link">Записаться</a></div>
+          </div>
+        </article>
+        <article class="psy-card reveal">
+          <div class="psy-card__ph"><picture><source srcset="assets/img/psych/p4.webp" type="image/webp"><img src="assets/img/psych/p4.jpg" alt="Психолог Игорь Веденеев" loading="lazy" width="600" height="800"></picture></div>
+          <div class="psy-card__b">
+            <p class="psy-card__name">Игорь Веденеев</p>
+            <p class="psy-card__spec">Стресс и мужские запросы — КПТ</p>
+            <div class="psy-card__foot"><span class="psy-card__exp">7 лет</span><a href="#cta" class="psy-card__link">Записаться</a></div>
+          </div>
+        </article>
+        <article class="psy-card reveal" data-d="1">
+          <div class="psy-card__ph"><picture><source srcset="assets/img/psych/p5.webp" type="image/webp"><img src="assets/img/psych/p5.jpg" alt="Психолог Елена Верещагина" loading="lazy" width="600" height="800"></picture></div>
+          <div class="psy-card__b">
+            <p class="psy-card__name">Елена Верещагина</p>
+            <p class="psy-card__spec">Утрата и сложные периоды — EMDR</p>
+            <div class="psy-card__foot"><span class="psy-card__exp">18 лет</span><a href="#cta" class="psy-card__link">Записаться</a></div>
+          </div>
+        </article>
+        <article class="psy-card reveal" data-d="2">
+          <div class="psy-card__ph"><picture><source srcset="assets/img/psych/p6.webp" type="image/webp"><img src="assets/img/psych/p6.jpg" alt="Психолог Артём Дубровин" loading="lazy" width="600" height="800"></picture></div>
+          <div class="psy-card__b">
+            <p class="psy-card__name">Артём Дубровин</p>
+            <p class="psy-card__spec">Тревожность и молодёжь — КПТ третьей волны</p>
+            <div class="psy-card__foot"><span class="psy-card__exp">6 лет</span><a href="#cta" class="psy-card__link">Записаться</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HELP ═══ -->
+  <section class="section" id="help">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">С чем помогаем</p>
+        <h2 class="h2">С&nbsp;любым запросом, с&nbsp;которым тяжело одному</h2>
+        <p class="lead">Не&nbsp;нужно ждать «настоящей причины». Если что-то давит&nbsp;— этого достаточно, чтобы прийти.</p>
+      </div>
+      <div class="help__grid">
+        <div class="help__item reveal"><span class="help__ic">🫧</span><b>Тревога и стресс</b><p>Панические атаки, страхи, постоянное напряжение</p></div>
+        <div class="help__item reveal" data-d="1"><span class="help__ic">💬</span><b>Отношения</b><p>Партнёр, семья, расставания, одиночество</p></div>
+        <div class="help__item reveal" data-d="2"><span class="help__ic">🔋</span><b>Выгорание</b><p>Усталость, апатия, «нет сил» и мотивации</p></div>
+        <div class="help__item reveal"><span class="help__ic">🪞</span><b>Самооценка</b><p>Поиск себя, уверенность, принятие</p></div>
+        <div class="help__item reveal" data-d="1"><span class="help__ic">🌫️</span><b>Утрата и кризисы</b><p>Потеря, сложные периоды, перемены</p></div>
+        <div class="help__item reveal" data-d="2"><span class="help__ic">🌙</span><b>Сон и настроение</b><p>Бессонница, подавленность, перепады</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ VIDEO BAND (screen 2) ═══ -->
+  <section class="band">
+    <video class="band__video" autoplay muted loop playsinline preload="none" poster="assets/img/bg_meadow_meditation.webp">
+      <source src="assets/video/meadow_desktop.mp4" type="video/mp4" />
+    </video>
+    <div class="band__tint"></div>
+    <div class="wrap band__inner reveal">
+      <h2 class="band__title">Забота о&nbsp;себе&nbsp;— это нормально</h2>
+      <p class="band__lead">Терапия помогает не&nbsp;когда «совсем плохо», а&nbsp;когда хочется, чтобы стало лучше. Начать можно сегодня.</p>
+      <a href="#cta" class="btn btn--white btn--lg">Подобрать психолога</a>
+    </div>
+  </section>
+
+  <!-- ═══ WHY ═══ -->
+  <section class="section section--soft" id="why">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">Почему СВЕТЛО</p>
+        <h2 class="h2">Спокойно, безопасно и&nbsp;по-человечески</h2>
+      </div>
+      <div class="why__grid">
+        <div class="why__item reveal"><span class="why__ic">✓</span><b>Проверенные специалисты</b><p>Диплом, супервизии и&nbsp;собеседование перед стартом работы.</p></div>
+        <div class="why__item reveal" data-d="1"><span class="why__ic">✓</span><b>Полная конфиденциальность</b><p>Данные защищены по&nbsp;152-ФЗ, сессии&nbsp;— только между вами и&nbsp;психологом.</p></div>
+        <div class="why__item reveal" data-d="2"><span class="why__ic">✓</span><b>Бесплатная замена</b><p>Не&nbsp;подошёл специалист&nbsp;— подберём другого без потери оплаты.</p></div>
+        <div class="why__item reveal"><span class="why__ic">✓</span><b>Онлайн и&nbsp;удобно</b><p>Из&nbsp;любого места, в&nbsp;удобное время, с&nbsp;телефона или ноутбука.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FINAL CTA ═══ -->
+  <section class="section cta-wrap" id="cta">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div class="cta__copy">
+          <h2 class="cta__title">Подберём вашего психолога</h2>
+          <p class="cta__lead">Напишите в&nbsp;мессенджере или оставьте заявку&nbsp;— предложим 2–3&nbsp;специалиста под ваш запрос.</p>
+          <div class="cta__msgs">
+            <a class="msg msg--tg" href="https://t.me/svetlo_demo" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.24 3.64 11.95c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3L18.04 18.6c-.19.91-.74 1.13-1.5.71L12.4 16.3l-1.99 1.93c-.23.23-.42.42-.85.42z"/></svg>
+              Telegram
+            </a>
+            <a class="msg msg--wa" href="https://wa.me/79000000000" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2z"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+        <form class="cta__form" id="lead">
+          <label class="field"><span>Как к&nbsp;вам обращаться</span><input type="text" name="name" placeholder="Имя" required autocomplete="name"></label>
+          <label class="field"><span>Куда написать</span><input type="text" name="contact" placeholder="Телефон, e-mail или @telegram" required></label>
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Оставить заявку</button>
+          <p class="field__legal">Нажимая кнопку, вы&nbsp;соглашаетесь с&nbsp;обработкой персональных данных по&nbsp;152-ФЗ.</p>
+          <p class="field__status" id="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="foot">
+  <div class="wrap foot__wrap">
+    <div class="foot__brand">
+      <span class="foot__logo">СВЕТЛО</span>
+      <p>Сервис подбора психологов. Онлайн-консультации по&nbsp;всей России.</p>
+    </div>
+    <nav class="foot__nav" aria-label="Подвал">
+      <a href="#how">Как это работает</a>
+      <a href="#psy">Психологи</a>
+      <a href="#help">С чем помогаем</a>
+      <a href="#cta">Записаться</a>
+    </nav>
+  </div>
+  <div class="wrap foot__bottom">
+    <span>© <span id="year"></span> СВЕТЛО. Демонстрационный проект.</span>
+    <span>Информация на&nbsp;сайте не&nbsp;является публичной офертой.</span>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
