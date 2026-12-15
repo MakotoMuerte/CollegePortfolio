@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТРОПА СЕВЕРА — экспедиция на внедорожниках по сибирской тайге. 6 дней без связи</title>
+  <meta name="description" content="Экспедиция на внедорожниках по сибирской тайге: 6 дней, 540 км бездорожья, группа до 8 человек. Подготовленная техника, гид, снаряжение и походная кухня включены. Даты лета и осени открыты." />
+  <meta name="theme-color" content="#0f1d14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 5 26h22L16 3z' fill='%231f3d2b'/%3E%3Cpath d='M16 10 9 26h14L16 10z' fill='%23f4efe3'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="ТРОПА СЕВЕРА — экспедиция на внедорожниках по сибирской тайге" />
+  <meta property="og:description" content="6 дней, 540 км бездорожья, ни одной вышки сотовой связи. Едем в тайгу — возвращаемся другими." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=5" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__logo" href="#" aria-label="Тропа Севера — на главную">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 3 5 26h22L16 3z" fill="currentColor" opacity=".9"/><path d="M16 11 9.5 26h13L16 11z" fill="var(--nav-cutout, #0f1d14)"/></svg>
+        <span>ТРОПА&nbsp;СЕВЕРА</span>
+      </a>
+      <nav class="nav__links" aria-label="Основная навигация">
+        <a href="#route">Маршрут</a>
+        <a href="#camp">Лагерь</a>
+        <a href="#gear">Снаряжение</a>
+        <a href="#dates">Даты</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="nav__cta" href="#apply">Забронировать</a>
+      <button class="nav__burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="navMobile">
+      <a href="#route">Маршрут</a>
+      <a href="#camp">Лагерь</a>
+      <a href="#gear">Снаряжение</a>
+      <a href="#dates">Даты</a>
+      <a href="#faq">Вопросы</a>
+      <a class="nav__mobile-cta" href="#apply">Забронировать место</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <video id="heroVideo" class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true"></video>
+    <script>
+      (function () {
+        var v = document.getElementById('heroVideo');
+        var mobile = window.matchMedia('(max-width: 760px)').matches;
+        v.poster = mobile ? 'assets/hero-poster-mobile.jpg?v=3' : 'assets/hero-poster.jpg?v=3';
+        var s = document.createElement('source');
+        s.src = (mobile ? 'assets/hero-mobile.mp4' : 'assets/hero.mp4') + '?v=3';
+        s.type = 'video/mp4';
+        v.appendChild(s);
+        v.load();
+      })();
+    </script>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__content">
+      <p class="eyebrow hero__eyebrow">Экспедиция на внедорожниках по сибирской тайге — 6 дней</p>
+      <h1 class="hero__title">Тайга не ждёт.<br />И не торопит.</h1>
+      <p class="hero__lead">540 километров туда, где заканчивается асфальт и связь. Малая колонна внедорожников, броды и лесные колеи, ночёвки в палатках у реки.</p>
+      <div class="hero__actions">
+        <a class="btn btn--light" href="#dates">Выбрать даты</a>
+        <a class="btn btn--ghost-dark" href="#route">Смотреть маршрут</a>
+      </div>
+    </div>
+    <div class="hero__note">
+      <span class="hero__coords">61°42′ с.ш., 89°15′ в.д. — левый берег Подкаменной Тунгуски</span>
+      <span class="hero__scroll" aria-hidden="true">Листайте вниз ↓</span>
+    </div>
+  </section>
+
+  <!-- EDITORIAL INTRO -->
+  <section class="intro">
+    <div class="container intro__grid">
+      <div class="intro__essay reveal">
+        <p class="eyebrow eyebrow--clay">Полевой журнал, запись первая</p>
+        <h2 class="intro__headline">Через час после старта телефон перестаёт ловить сеть. Через день — перестаёт быть нужным.</h2>
+        <p class="intro__body">Мы водим экспедиции вглубь тайги с 2017 года. Не «на природу» — а туда, где кончаются дороги и до ближайшего посёлка день пути по колеям. Внедорожник довозит вас до мест, куда пешком идти неделю, а дальше всё как всегда: сухие носки, горячий чай, плечо человека, который едет рядом.</p>
+      </div>
+      <div class="intro__stats reveal" role="list">
+        <div class="stat" role="listitem"><span class="stat__num">540</span><span class="stat__label">километров по бездорожью</span></div>
+        <div class="stat" role="listitem"><span class="stat__num">6</span><span class="stat__label">дней в автономии</span></div>
+        <div class="stat" role="listitem"><span class="stat__num">4</span><span class="stat__label">внедорожника в колонне</span></div>
+        <div class="stat" role="listitem"><span class="stat__num">0</span><span class="stat__label">вышек сотовой связи</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA VIDEO BAND (aerial taiga) -->
+  <section class="vista">
+    <video class="vista__video" muted loop playsinline preload="none" poster="assets/vista-aerial-poster.jpg?v=1" aria-hidden="true">
+      <source data-src="assets/vista-aerial.mp4?v=1" type="video/mp4" />
+    </video>
+    <div class="vista__scrim" aria-hidden="true"></div>
+    <div class="vista__content reveal">
+      <p class="eyebrow vista__eyebrow">Куда мы едем</p>
+      <h2 class="vista__quote">Река, туман и лес до горизонта — там, где карта заканчивается словом «тайга».</h2>
+      <p class="vista__caption">Рассвет над Подкаменной Тунгуской с высоты птичьего полёта. Через эти места и проходит наш маршрут.</p>
+    </div>
+  </section>
+
+  <!-- ROUTE -->
+  <section class="route" id="route">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow eyebrow--clay">Маршрут</p>
+        <h2 class="section-title">Шесть дней, каждый — со своим характером</h2>
+        <p class="section-lead">Маршрут построен как настоящая заброска: первый день — подъезд по грейдеру, дальше только направления, броды и лесные колеи, а посередине — день тишины у реки.</p>
+      </div>
+
+      <div class="days">
+        <article class="day reveal">
+          <figure class="day__media"><img src="assets/day-river.jpg" alt="Туманная река на рассвете, красное каноэ у каменистого берега" loading="lazy" /></figure>
+          <div class="day__body">
+            <span class="day__num">День 01</span>
+            <h3 class="day__title">Асфальт кончается</h3>
+            <p class="day__text">Сбор в городе, инструктаж по машинам — и через два часа последняя заправка. Первый грейдер, первый брод, первая колея. Лагерь ставим на высоком берегу к закату.</p>
+            <p class="field-note">Из журнала: «Руки ещё держат руль по-городски. К третьему дню отпустит».</p>
+          </div>
+        </article>
+
+        <article class="day day--flip reveal">
+          <figure class="day__media"><img src="assets/day-trail.jpg" alt="Двое участников с рюкзаками идут по тропе в моховом еловом лесу" loading="lazy" /></figure>
+          <div class="day__body">
+            <span class="day__num">День 02–03</span>
+            <h3 class="day__title">Только направления</h3>
+            <p class="day__text">Два дня по бездорожью: старые лесовозные колеи, гати через болото, брод через ручей Холодный. Лебёдка идёт в дело хотя бы раз — и это лучшая часть дня.</p>
+            <p class="field-note">Из журнала: «Тайга не молчит. Она просто говорит тише, чем мотор».</p>
+          </div>
+        </article>
+
+        <article class="day reveal">
+          <figure class="day__media"><img src="assets/day-fire.jpg" alt="Костёр с закопчённым чайником в сумерках таёжного лагеря" loading="lazy" /></figure>
+          <div class="day__body">
+            <span class="day__num">День 04</span>
+            <h3 class="day__title">Днёвка. Баня по-походному</h3>
+            <p class="day__text">День без переходов. Ловим хариуса, топим походную баню, чиним снаряжение. Вечером — самый долгий костёр экспедиции и истории, которые остаются в тайге.</p>
+            <p class="field-note">Из журнала: «Чай из котелка вкуснее любого эспрессо. Это не романтика, это факт».</p>
+          </div>
+        </article>
+
+        <article class="day day--flip reveal">
+          <figure class="day__media"><img src="assets/day-ridge.jpg" alt="Вид с каменистого хребта на бескрайнюю тайгу до горизонта" loading="lazy" /></figure>
+          <div class="day__body">
+            <span class="day__num">День 05–06</span>
+            <h3 class="day__title">Хребет и возвращение</h3>
+            <p class="day__text">Подъём на внедорожниках на безымянный хребет — единственная точка маршрута, где тайга видна до горизонта во все стороны. Спуск к реке, последняя ночёвка и долгая дорога домой.</p>
+            <p class="field-note">Из журнала: «Сверху понимаешь: шесть дней — это была очень маленькая петля в очень большом лесу».</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENT VIDEO BAND -->
+  <section class="camp" id="camp">
+    <video class="camp__video" muted loop playsinline preload="none" poster="assets/tent-pov-poster.jpg?v=1" aria-hidden="true">
+      <source data-src="assets/tent-pov.mp4?v=1" type="video/mp4" />
+    </video>
+    <div class="camp__scrim" aria-hidden="true"></div>
+    <div class="camp__content reveal">
+      <p class="eyebrow camp__eyebrow">Вечер третьего дня</p>
+      <h2 class="camp__quote">Дождь по тенту — единственный звук, под который город засыпает мгновенно.</h2>
+      <p class="camp__caption">Сухой спальник, кружка чая с брусничным листом и тайга за порогом палатки. Ради этих десяти минут многие возвращаются к нам каждый год.</p>
+    </div>
+  </section>
+
+  <!-- REELS -->
+  <section class="reels paper-forest">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow eyebrow--clay">Кадры экспедиции</p>
+        <h2 class="section-title">Как это выглядит на самом деле</h2>
+        <p class="section-lead">Никаких стоков и постановки — только то, что снимают участники и гиды прямо на маршруте.</p>
+      </div>
+      <div class="reels__grid">
+        <figure class="reel reveal">
+          <video class="reel__video" muted loop playsinline preload="none" poster="assets/reel-river-poster.jpg" aria-hidden="true">
+            <source data-src="assets/reel-river.mp4" type="video/mp4" />
+          </video>
+          <figcaption class="reel__cap"><span>Заброска</span>Последний рубеж, куда доезжает машина</figcaption>
+        </figure>
+        <figure class="reel reveal">
+          <video class="reel__video" muted loop playsinline preload="none" poster="assets/reel-tent-poster.jpg" aria-hidden="true">
+            <source data-src="assets/reel-tent.mp4" type="video/mp4" />
+          </video>
+          <figcaption class="reel__cap"><span>Стоянка</span>Лагерь у воды на изгибе реки</figcaption>
+        </figure>
+        <figure class="reel reveal">
+          <video class="reel__video" muted loop playsinline preload="none" poster="assets/reel-dusk-poster.jpg" aria-hidden="true">
+            <source data-src="assets/reel-dusk.mp4" type="video/mp4" />
+          </video>
+          <figcaption class="reel__cap"><span>Сумерки</span>Костёр и первый туман над рекой</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- GEAR -->
+  <section class="gear paper-forest" id="gear">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow eyebrow--clay">Снаряжение</p>
+        <h2 class="section-title">Техника, лагерь и заброска — на нас.</h2>
+        <p class="section-lead">Подготовленные внедорожники, всё групповое снаряжение — палатки, кухня, аптечка, спутниковая связь, лебёдки и запас топлива — уже включено. Вам — личные вещи и права категории B.</p>
+      </div>
+      <div class="gear__grid">
+        <div class="gear-card reveal">
+          <span class="gear-card__badge">Включено</span>
+          <h3>Лагерь и ночёвки</h3>
+          <ul>
+            <li>Экспедиционные палатки на двоих</li>
+            <li>Тенты, костровое оборудование</li>
+            <li>Походная баня на днёвке</li>
+          </ul>
+        </div>
+        <div class="gear-card reveal">
+          <span class="gear-card__badge">Включено</span>
+          <h3>Кухня и вода</h3>
+          <ul>
+            <li>Трёхразовое горячее питание</li>
+            <li>Фильтры для воды, термосы на группу</li>
+            <li>Рыба — если река будет щедрой</li>
+          </ul>
+        </div>
+        <div class="gear-card reveal">
+          <span class="gear-card__badge">Включено</span>
+          <h3>Техника и безопасность</h3>
+          <ul>
+            <li>Подготовленные внедорожники, лебёдки, сенд-траки</li>
+            <li>Спутниковый телефон, трекер, гид с медподготовкой</li>
+            <li>Регистрация маршрута в МЧС</li>
+          </ul>
+        </div>
+        <div class="gear-card gear-card--dark reveal">
+          <span class="gear-card__badge gear-card__badge--moss">Ваша часть</span>
+          <h3>Личный список</h3>
+          <ul>
+            <li>Спальник до −5 °C, коврик</li>
+            <li>Мембранная куртка и непромокаемая обувь</li>
+            <li>Права категории B, полный чек-лист — после брони</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE BAND -->
+  <section class="guide">
+    <div class="guide__scrim" aria-hidden="true"></div>
+    <div class="container guide__inner reveal">
+      <p class="eyebrow guide__eyebrow">Кто ведёт</p>
+      <blockquote class="guide__quote">«Моя работа — не показать вам тайгу. Моя работа — сделать так, чтобы тайга вас приняла. Это разные вещи, и вторая куда интереснее».</blockquote>
+      <div class="guide__person">
+        <span class="guide__name">Артём Соколов</span>
+        <span class="guide__meta">Старший гид. 14 сезонов в тайге, инструктор первой помощи в удалённых районах (WFR), более 400 человек на маршрутах</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATES / PRICING -->
+  <section class="dates paper-forest" id="dates">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow eyebrow--clay">Даты и стоимость</p>
+        <h2 class="section-title">Три окна в сезоне. Восемь мест в каждом</h2>
+        <p class="section-lead">Идём только в стабильные погодные окна. Бронь подтверждается предоплатой 20%, остаток — за две недели до старта.</p>
+      </div>
+      <div class="dates__grid">
+        <article class="tier reveal">
+          <span class="tier__season">Июль</span>
+          <h3 class="tier__dates">14 — 19 июля</h3>
+          <p class="tier__desc">Белые ночи, самая тёплая вода. Комары ещё в силе — но и тайга в самом соку.</p>
+          <div class="tier__price">58 000 ₽</div>
+          <span class="tier__seats">Осталось 3 места</span>
+          <a class="btn btn--outline tier__btn" href="#apply">Забронировать</a>
+        </article>
+        <article class="tier tier--featured reveal">
+          <span class="tier__flag">Выбор гида</span>
+          <span class="tier__season">Август</span>
+          <h3 class="tier__dates">18 — 23 августа</h3>
+          <p class="tier__desc">Гнус уходит, идёт брусника и первые грибы. Лучший баланс погоды и красок за весь сезон.</p>
+          <div class="tier__price">58 000 ₽</div>
+          <span class="tier__seats">Осталось 5 мест</span>
+          <a class="btn btn--light tier__btn" href="#apply">Забронировать</a>
+        </article>
+        <article class="tier reveal">
+          <span class="tier__season">Сентябрь</span>
+          <h3 class="tier__dates">8 — 13 сентября</h3>
+          <p class="tier__desc">Золотая тайга и ночные заморозки. Для тех, кто готов к −3 °C ради самого красивого леса в году.</p>
+          <div class="tier__price">62 000 ₽</div>
+          <span class="tier__seats">Набор открыт</span>
+          <a class="btn btn--outline tier__btn" href="#apply">Забронировать</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq paper-forest" id="faq">
+    <div class="container faq__inner">
+      <figure class="faq__media reveal">
+        <img src="assets/faq-forest.jpg" alt="Туманный таёжный ельник, мшистый лес" loading="lazy" />
+      </figure>
+      <div class="faq__col">
+      <div class="section-head reveal">
+        <p class="eyebrow eyebrow--clay">Вопросы</p>
+        <h2 class="section-title">Что спрашивают перед тайгой</h2>
+      </div>
+      <div class="faq__list reveal">
+        <details class="qa">
+          <summary>Нужен ли опыт вождения по бездорожью?</summary>
+          <p>Нет. Достаточно прав категории B и уверенности за рулём на трассе. Машины подготовлены, перед стартом проводим инструктаж, а гид-инструктор идёт первым и показывает линию на каждом сложном участке. Не хотите сами — можно ехать пассажиром.</p>
+        </details>
+        <details class="qa">
+          <summary>Насколько это безопасно?</summary>
+          <p>Маршрут зарегистрирован в МЧС, у гида спутниковый телефон и трекер, аптечка рассчитана на автономию. За восемь сезонов у нас не было ни одной серьёзной травмы — во многом потому, что темп группы задаёт самый медленный участник, и это правило не обсуждается.</p>
+        </details>
+        <details class="qa">
+          <summary>А если пойдёт дождь?</summary>
+          <p>Он пойдёт — это тайга. Маршрут и лагерь спланированы под дождь: тенты над кухней, просушка у костра, запасные ходовые дни. Дождь отменяет выход только при штормовом предупреждении.</p>
+        </details>
+        <details class="qa">
+          <summary>Что из вещей брать?</summary>
+          <p>Мягкая сумка (не жёсткий чемодан), тёплые слои, дождевик и непромокаемая обувь. После брони пришлём подробный чек-лист и поможем собраться по видеосвязи. Спальник и коврик можно арендовать у нас.</p>
+        </details>
+        <details class="qa">
+          <summary>Как добраться до точки старта?</summary>
+          <p>Сбор группы — в Красноярске. Дальше всё берём на себя: ночь в гостевом доме и выезд колонной от города входят в стоимость. Свою машину брать не нужно — все внедорожники наши.</p>
+        </details>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY -->
+  <section class="apply paper-forest" id="apply">
+    <div class="container apply__inner reveal">
+      <div class="apply__text">
+        <h2 class="apply__title">Оставьте заявку — пришлём программу и свободные даты</h2>
+        <p class="apply__lead">Отвечаем в течение дня. Никаких рассылок — только письмо с программой и ответы на ваши вопросы.</p>
+      </div>
+      <form class="apply__form" id="applyForm" novalidate>
+        <label class="visually-hidden" for="fName">Ваше имя</label>
+        <input id="fName" name="name" type="text" placeholder="Ваше имя" autocomplete="name" required />
+        <label class="visually-hidden" for="fPhone">Телефон или Telegram</label>
+        <input id="fPhone" name="phone" type="text" placeholder="Телефон или Telegram" autocomplete="tel" required />
+        <button class="btn btn--primary" type="submit">Получить программу</button>
+        <p class="apply__fineprint">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">ТРОПА СЕВЕРА</span>
+        <p>Экспедиции на внедорожниках по сибирской тайге малыми группами. С 2017 года.</p>
+      </div>
+      <div class="footer__col">
+        <span class="footer__head">Экспедиция</span>
+        <a href="#route">Маршрут</a>
+        <a href="#gear">Снаряжение</a>
+        <a href="#dates">Даты и стоимость</a>
+      </div>
+      <div class="footer__col">
+        <span class="footer__head">Связь</span>
+        <a href="tel:+79130000000">+7 913 000-00-00</a>
+        <a href="mailto:hello@tropa-severa.ru">hello@tropa-severa.ru</a>
+        <a href="#">Telegram — @tropasevera</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2017—2026 «Тропа Севера». Демонстрационный сайт.</span>
+      <span>61°42′ с.ш., 89°15′ в.д.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status">Заявка отправлена. Ответим в течение дня!</div>
+
+  <script src="assets/script.js?v=3" defer></script>
+</body>
+</html>
