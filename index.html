@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem('haze-color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <meta name="description" content="Илья Шиятый — учебное портфолио студента ГПОАУ АО АПК (ИСиП): веб-проекты, Telegram-боты, AI-прототипы, игровые концепты и сертификаты." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Илья Шиятый · ИСиП — Учебное портфолио" />
+  <meta property="og:description" content="Учебное портфолио студента ГПОАУ АО АПК (ИСиП): 10 веб-демо, Telegram-боты, AI-прототипы, игровые концепты и 17 сертификатов." />
+  <title>Илья Шиятый · ИСиП — Учебное портфолио</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1836'/%3E%3Crect x='18' y='12' width='28' height='42' rx='3' fill='%23163b8a' stroke='%238fb7ff' stroke-width='2'/%3E%3Crect x='25' y='20' width='14' height='24' rx='1.5' fill='%23ffcf5c'/%3E%3Ccircle cx='32' cy='9' r='3' fill='%23ffe699'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/components/cosmic.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-portal="gold">
+
+  <!-- ==================== LAYER 1: BLUE POLICE BOOTH PORTAL ==================== -->
+  <div class="stage-viewport" id="stageViewport">
+    <div class="hero-top-copy" id="heroCopy">
+      <div class="hero-eyebrow">ИЛЬЯ ШИЯТЫЙ · ГПОАУ АО АПК · ИСиП</div>
+      <h1 class="hero-title">Внутри больше, чем снаружи</h1>
+      <p class="hero-sub">Нажми на двери будки, чтобы войти, или на «Двери» — рассмотреть артронную туманность</p>
+    </div>
+
+    <div class="scene-zoom-rig" id="zoomRig">
+      <div class="scene-aspect" id="sceneAspect">
+        <canvas id="dustCanvas"></canvas>
+        <div class="lantern-glow" aria-hidden="true"></div>
+        <div class="floor-spill" aria-hidden="true"></div>
+
+        <div class="doorway" id="doorway" role="button" tabindex="0" aria-label="Открыть двери будки и войти в учебное портфолио">
+          <div class="portal-void" aria-hidden="true"></div>
+          <canvas id="portalNebulaCanvas" aria-hidden="true"></canvas>
+          <div class="portal-rim" aria-hidden="true"></div>
+
+          <div class="door-leaf door-left">
+            <img src="assets/booth/door-left.webp" alt="" />
+          </div>
+          <div class="door-leaf door-right">
+            <img src="assets/booth/door-right.webp" alt="" />
+          </div>
+        </div>
+
+        <img class="booth-frame" src="assets/booth/booth-frame.webp" alt="Синяя полицейская будка — вход в учебное портфолио Ильи Шиятого" />
+      </div>
+    </div>
+
+    <div class="control-dock" id="controlDock">
+      <button class="booth-sound-btn" id="btnSound" type="button" aria-pressed="false" aria-label="Включить или выключить фоновый звук" title="Звук фона">
+        <svg class="ic-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="ic-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+      <button class="booth-doors-btn" id="btnDoors" type="button" aria-pressed="false" title="Открыть или закрыть двери будки">Двери</button>
+      <button class="bd-cosmic btn-enter-min" id="btnEnter" type="button" style="--cosmic-h:42px;--cosmic-px:22px;--cosmic-font:14px">Войти</button>
+      <div class="portal-picker" id="portalPicker">
+        <button class="portal-orb-btn" id="btnPortalPopover" type="button" aria-haspopup="menu" aria-expanded="false" commandfor="portalPopover" command="toggle-popover" title="Цвет портала" aria-label="Выбрать цвет портала">
+          <span class="portal-orb-dot" aria-hidden="true"></span>
+        </button>
+        <div class="portal-popover" id="portalPopover" popover="auto">
+          <div class="portal-menu" focusgroup="menu nomemory" aria-labelledby="btnPortalPopover">
+            <div class="portal-menu-group" role="group" aria-label="Цвет свечения портала">
+              <button class="portal-opt active" type="button" role="menuitemradio" data-set="gold" aria-checked="true">
+                <span class="portal-opt-orb portal-opt-orb--gold" aria-hidden="true"></span>
+                <span>Золотой</span>
+              </button>
+              <button class="portal-opt" type="button" role="menuitemradio" data-set="violet" aria-checked="false">
+                <span class="portal-opt-orb portal-opt-orb--violet" aria-hidden="true"></span>
+                <span>Фиолетовый</span>
+              </button>
+              <button class="portal-opt" type="button" role="menuitemradio" data-set="white" aria-checked="false">
+                <span class="portal-opt-orb portal-opt-orb--white" aria-hidden="true"></span>
+                <span>Белый</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTAL AMBIENCE & LIGHT FLASH -->
+  <audio id="boothAudio" src="assets/audio/booth-ambience.mp3" loop preload="auto"></audio>
+  <audio id="doorOpenAudio" src="assets/audio/door-open.mp3" preload="auto"></audio>
+  <audio id="doorCloseAudio" src="assets/audio/door-close.mp3" preload="auto"></audio>
+  <div class="portal-flash" id="portalFlash" aria-hidden="true"></div>
+
+  <!-- ==================== LAYER 2: BACKDROP HAZE PORTFOLIO ==================== -->
+  <div class="portfolio-shell" id="portfolioShell" aria-hidden="true" inert>
+    <div class="haze-stage" id="hazeStage" aria-hidden="true">
+      <canvas id="hazeCanvas"></canvas>
+      <div class="haze-fallback">
+        <span class="haze-fallback-note f-mono">WebGL2 недоступен — показан статичный туман</span>
+      </div>
+    </div>
+
+    <div class="portfolio-scroll" id="portfolioScroll">
+      <header class="hz-header">
+        <a class="hz-brand" href="#top">
+          <b>Илья Шиятый</b>
+          <span class="hz-mono">АПК · ИСиП</span>
+        </a>
+
+        <nav class="hz-nav-pill" aria-label="Основная навигация">
+          <a href="#projects">Проекты</a>
+          <a href="#skills">Навыки</a>
+          <a href="#archive">Сертификаты</a>
+          <a href="#gallery">Галерея</a>
+          <a href="#contact">Контакты</a>
+        </nav>
+
+        <div class="hz-header-actions">
+          <button class="hz-pill-btn hz-theme-btn" id="btnThemeToggle" type="button" title="Переключить тему (клавиша T)">
+            <span class="hz-theme-opt hz-theme-opt--to-light">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <span>Light</span>
+              <span class="sr-only"> — переключить на светлую тему</span>
+            </span>
+            <span class="hz-theme-opt hz-theme-opt--to-dark">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+              <span>Dark</span>
+              <span class="sr-only"> — переключить на тёмную тему</span>
+            </span>
+          </button>
+          <button class="hz-pill-btn" id="btnExit" type="button">← Будка</button>
+        </div>
+      </header>
+
+      <main class="hz-main">
+        <!-- SECTION 00: ATMOSPHERIC HERO -->
+        <section id="top" class="hz-section hz-hero">
+          <div class="hz-hero-meta">
+            <span class="hz-mono">УЧЕБНОЕ ПОРТФОЛИО · ИСиП 09.02.07</span>
+            <span class="hz-mono hz-hero-hint">Веди курсором по туману</span>
+          </div>
+
+          <div class="hz-hero-center">
+            <div class="hz-mono hz-hero-eye">00 — Илья Шиятый · ГПОАУ АО АПК</div>
+            <h2 class="hz-hero-title">Илья Шиятый</h2>
+            <p class="hz-hero-lead">
+              Веб-интерфейсы, Telegram-боты на Python, AI-прототипы и игровые концепты.
+              Спокойный архив учебной практики за 1–4 курсы без лишнего шума.
+            </p>
+            <div class="hz-hero-cta">
+              <a class="hz-btn-solid" href="#projects">Смотреть проекты</a>
+              <a class="hz-btn-ghost" href="#archive">Сертификаты · 17</a>
+              <a class="hz-btn-ghost" href="#contact">Контакты</a>
+            </div>
+          </div>
+
+          <aside class="hz-profile-strip" aria-label="Профиль студента">
+            <div class="hz-profile-id">
+              <img class="hz-avatar" src="assets/college/avatar2.jpg" width="72" height="72" alt="Фотография Ильи Шиятого" />
+              <div>
+                <div class="hz-mono">Профиль студента</div>
+                <strong>Web · Python · AI · Game Concepts</strong>
+              </div>
+            </div>
+            <dl class="hz-profile-facts">
+              <div>
+                <dt class="hz-mono">Колледж</dt>
+                <dd>ГПОАУ АО АПК</dd>
+              </div>
+              <div>
+                <dt class="hz-mono">Специальность</dt>
+                <dd>ИСиП (09.02.07)</dd>
+              </div>
+              <div>
+                <dt class="hz-mono">Архив</dt>
+                <dd>10 демо · 17 грамот · 3 концепта</dd>
+              </div>
+            </dl>
+          </aside>
+        </section>
+
+        <!-- SECTION 01: PROJECTS & CONCEPTS -->
+        <section id="projects" class="hz-section">
+          <div class="hz-sec-head">
+            <div class="hz-mono hz-sec-eye">01 — Проекты</div>
+            <h2 class="hz-sec-title">Практика и архив идей</h2>
+            <p class="hz-sec-lead">
+              Десять живых веб-прототипов и три игровых концепт-досье, с которых начинался учебный архив.
+            </p>
+          </div>
+
+          <div class="hz-filter-bar" role="tablist" aria-label="Фильтр проектов по категориям">
+            <button class="hz-filter-pill is-active" type="button" data-filter="all" aria-selected="true">Все · 10</button>
+            <button class="hz-filter-pill" type="button" data-filter="ai" aria-selected="false">AI и автоматизация</button>
+            <button class="hz-filter-pill" type="button" data-filter="travel" aria-selected="false">Туризм и лайфстайл</button>
+            <button class="hz-filter-pill" type="button" data-filter="service" aria-selected="false">Сервисы и умный дом</button>
+            <button class="hz-filter-pill" type="button" data-filter="concepts" aria-selected="false">Игровые концепты · 3</button>
+          </div>
+
+          <div class="hz-projects-grid" id="projectsGrid"></div>
+
+          <div class="hz-concepts-block" id="conceptsBlock">
+            <div class="hz-concepts-head">
+              <span class="hz-mono">Досье игровых концептов</span>
+              <p>Ранние концепты и worldbuilding-документация, с которых начался архив IronShift.</p>
+            </div>
+
+            <div class="hz-concepts-grid">
+              <article class="hz-glass hz-concept-card">
+                <div class="hz-concept-top">
+                  <span class="hz-mono">DOSSIER-01</span>
+                  <span class="hz-mono">Концепт и лор</span>
+                </div>
+                <h3>IronShift</h3>
+                <p class="hz-concept-copy">Sci-fi action RPG о пилотировании человекоподобных мехов на планете Khorus-IV. В проекте прорабатываются C.O.R.E.T.E.K, лор, кастомизация мехов и идея расшифровки древнего механического языка.</p>
+                <div class="hz-chip-row">
+                  <span class="hz-chip">Unreal Engine 5</span>
+                  <span class="hz-chip">Worldbuilding</span>
+                  <span class="hz-chip">Game Design</span>
+                </div>
+              </article>
+
+              <article class="hz-glass hz-concept-card">
+                <div class="hz-concept-top">
+                  <span class="hz-mono">DOSSIER-02</span>
+                  <span class="hz-mono">Survival-цикл</span>
+                </div>
+                <h3>Iron Horizon</h3>
+                <p class="hz-concept-copy">Survival-концепт о планете-свалке Аэгис-7, где игрок восстанавливает боевого меха, развивает базу и взаимодействует с ИИ-компаньоном через «Живое Ядро».</p>
+                <div class="hz-chip-row">
+                  <span class="hz-chip">Survival</span>
+                  <span class="hz-chip">Co-op</span>
+                  <span class="hz-chip">Systems</span>
+                </div>
+              </article>
+
+              <article class="hz-glass hz-concept-card">
+                <div class="hz-concept-top">
+                  <span class="hz-mono">DOSSIER-03</span>
+                  <span class="hz-mono">Мобильный концепт</span>
+                </div>
+                <h3>CapyHarmony</h3>
+                <p class="hz-concept-copy">Мобильная игра про магических капибар, которые защищают водно-болотные территории от экологических катастроф. Проект тренирует работу с персонажами и игровым циклом.</p>
+                <div class="hz-chip-row">
+                  <span class="hz-chip">Mobile</span>
+                  <span class="hz-chip">Characters</span>
+                  <span class="hz-chip">Ecology</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 02: SKILLS & INTERACTIVE EXPLORER -->
+        <section id="skills" class="hz-section">
+          <div class="hz-sec-head">
+            <div class="hz-mono hz-sec-eye">02 — Навыки</div>
+            <h2 class="hz-sec-title">Компетенции и стек</h2>
+            <p class="hz-sec-lead">
+              Три основных направления подготовки в колледже и самостоятельной практики: фронтенд, логика на Python и визуальное оформление.
+            </p>
+          </div>
+
+          <div class="hz-pillars">
+            <article class="hz-pillar">
+              <span class="hz-mono">01 / Интерфейсы</span>
+              <h3>Фронтенд</h3>
+              <p>HTML5, CSS3, адаптивная вёрстка, JavaScript, WebGL и CSS-анимации, структура веб-страниц и интерактивных портфолио.</p>
+            </article>
+            <article class="hz-pillar">
+              <span class="hz-mono">02 / Логика</span>
+              <h3>Python и боты</h3>
+              <p>Python-скрипты, алгоритмическое мышление, базовая работа с данными и API, логика Telegram-ботов и AI-прототипов.</p>
+            </article>
+            <article class="hz-pillar">
+              <span class="hz-mono">03 / Визуал</span>
+              <h3>Оформление</h3>
+              <p>Adobe Photoshop, баннеры, оформление учебных и проектных материалов, подбор визуального настроения и единый стиль интерфейса.</p>
+            </article>
+          </div>
+
+          <div class="hz-glass hz-explorer">
+            <div class="hz-explorer-nav" role="tablist" aria-label="Направления навыков">
+              <div class="hz-mono hz-explorer-cap">Направление</div>
+              <button class="insp-tab is-on" type="button" data-tab="0" role="tab" aria-selected="true">Web / Сайты</button>
+              <button class="insp-tab" type="button" data-tab="1" role="tab" aria-selected="false">Telegram-боты</button>
+              <button class="insp-tab" type="button" data-tab="2" role="tab" aria-selected="false">AI-интеграции</button>
+              <button class="insp-tab" type="button" data-tab="3" role="tab" aria-selected="false">Геймдизайн и лор</button>
+            </div>
+
+            <div class="hz-explorer-pane" id="inspectorDetails" role="tabpanel">
+              <div class="hz-explorer-head">
+                <div>
+                  <h3 class="insp-name">Web / Сайты</h3>
+                  <div class="hz-mono insp-type">Frontend &amp; Interactive UI</div>
+                </div>
+              </div>
+
+              <div class="hz-explorer-group">
+                <div class="hz-mono hz-explorer-cap">Инструменты</div>
+                <div class="hz-chip-row" id="inspChips"></div>
+              </div>
+
+              <div class="hz-explorer-group">
+                <div class="hz-mono hz-explorer-cap">Что умею и применяю</div>
+                <div class="hz-inside-list" id="inspInside"></div>
+              </div>
+
+              <div class="hz-explorer-group">
+                <div class="hz-mono hz-explorer-cap">Практика</div>
+                <div class="hz-metrics-list" id="inspMetrics"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 03: PROCESS -->
+        <section id="process" class="hz-section">
+          <div class="hz-sec-head">
+            <div class="hz-mono hz-sec-eye">03 — Подход</div>
+            <h2 class="hz-sec-title">Как я работаю</h2>
+            <p class="hz-sec-lead">Понятный поэтапный цикл для учебных заданий, сайтов и прототипов.</p>
+          </div>
+
+          <div class="hz-process-rail">
+            <article class="hz-process-step">
+              <span class="hz-mono">01</span>
+              <h3>Идея и задача</h3>
+              <p>Определяю тему, настроение, аудиторию и главный смысл проекта.</p>
+            </article>
+            <article class="hz-process-step">
+              <span class="hz-mono">02</span>
+              <h3>Структура</h3>
+              <p>Разбиваю идею на блоки: интерфейс, механики, контент, визуальные материалы.</p>
+            </article>
+            <article class="hz-process-step">
+              <span class="hz-mono">03</span>
+              <h3>Прототип</h3>
+              <p>Собираю первую рабочую версию: страницу, скрипт, концепт, карточки или демо.</p>
+            </article>
+            <article class="hz-process-step">
+              <span class="hz-mono">04</span>
+              <h3>Доводка</h3>
+              <p>Исправляю ошибки, упрощаю текст, довожу визуал и проверяю, понятно ли это другому человеку.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 04: CERTIFICATES & DOCTOR EASTER EGG -->
+        <section id="archive" class="hz-section">
+          <div class="hz-sec-head hz-sec-head--row">
+            <div>
+              <div class="hz-mono hz-sec-eye">04 — Архив</div>
+              <h2 class="hz-sec-title">Грамоты и сертификаты</h2>
+              <p class="hz-sec-lead">Достижения за 1, 2, 3 и 4 курсы обучения. Нажмите на любой документ, чтобы открыть крупным планом.</p>
+            </div>
+            <button class="hz-btn-ghost" id="btnToggleFourthYear" type="button" aria-expanded="false" aria-controls="fourth-year-certificates">Сертификаты 5 курса</button>
+          </div>
+
+          <div class="hz-archive-stack">
+            <div class="hz-glass hz-archive-block">
+              <div class="hz-archive-head">
+                <h3>1 курс</h3>
+                <span class="hz-mono">3 документа</span>
+              </div>
+              <div class="hz-media-grid">
+                <figure>
+                  <img src="assets/college/certificate1.jpg" width="300" height="200" loading="lazy" alt="Сертификат 1 курса №1" data-lightbox data-caption="1 курс · Сертификат №1" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 1 курса</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate2.jpg" width="300" height="200" loading="lazy" alt="Сертификат 1 курса №2" data-lightbox data-caption="1 курс · Сертификат №2" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 1 курса</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate3.jpg" width="300" height="200" loading="lazy" alt="Сертификат 1 курса №3" data-lightbox data-caption="1 курс · Сертификат №3" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 1 курса</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="hz-glass hz-archive-block">
+              <div class="hz-archive-head">
+                <h3>2 курс</h3>
+                <span class="hz-mono">3 документа</span>
+              </div>
+              <div class="hz-media-grid">
+                <figure>
+                  <img src="assets/college/certificate4.jpg" width="300" height="200" loading="lazy" alt="Сертификат 2 курса №1" data-lightbox data-caption="2 курс · Сертификат №1" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 2 курса</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate5.jpg" width="300" height="200" loading="lazy" alt="Сертификат 2 курса №2" data-lightbox data-caption="2 курс · Сертификат №2" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 2 курса</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate6.png" width="300" height="200" loading="lazy" alt="Сертификат 2 курса №3" data-lightbox data-caption="2 курс · Сертификат №3" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 2 курса</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="hz-glass hz-archive-block">
+              <div class="hz-archive-head">
+                <h3>3 курс</h3>
+                <span class="hz-mono">8 документов</span>
+              </div>
+              <div class="hz-media-grid">
+                <figure>
+                  <img src="assets/college/certificate7.jpg" width="300" height="200" loading="lazy" alt="Сертификат 3 курса №1" data-lightbox data-caption="3 курс · Сертификат №1" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 3 курса</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate8.png" width="300" height="200" loading="lazy" alt="Сертификат 3 курса №2" data-lightbox data-caption="3 курс · Сертификат №2" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 3 курса</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate9.jpg" width="300" height="200" loading="lazy" alt="Сертификат 3 курса №3" data-lightbox data-caption="3 курс · Сертификат №3" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 3 курса</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate10.jpg" width="300" height="200" loading="lazy" alt="Сертификат 3 курса №4" data-lightbox data-caption="3 курс · Сертификат №4" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 3 курса</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate11.jpg" width="300" height="200" loading="lazy" alt="Сертификат 3 курса №5" data-lightbox data-caption="3 курс · Сертификат №5" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 3 курса</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate12.jpg" width="300" height="200" loading="lazy" alt="Сертификат 3 курса №6" data-lightbox data-caption="3 курс · Сертификат №6" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 3 курса</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate13.jpg" width="300" height="200" loading="lazy" alt="Сертификат 3 курса №7" data-lightbox data-caption="3 курс · Сертификат №7" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 3 курса</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate14.jpg" width="300" height="200" loading="lazy" alt="Сертификат 3 курса №8" data-lightbox data-caption="3 курс · Сертификат №8" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Сертификат 3 курса</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="hz-glass hz-archive-block">
+              <div class="hz-archive-head">
+                <h3>4 курс</h3>
+                <span class="hz-mono">3 документа</span>
+              </div>
+              <div class="hz-media-grid">
+                <figure>
+                  <img src="assets/college/certificate15.jpg" width="300" height="200" loading="lazy" alt="Единый цифровой экзамен (Актион) — 34/40" data-lightbox data-caption="4 курс · Единый цифровой экзамен (Актион, 34/40)" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Единый цифровой экзамен</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate16.jpg" width="300" height="200" loading="lazy" alt="Stepik ДВФУ — Интерактивный тренажер по SQL (с отличием)" data-lightbox data-caption="4 курс · Stepik / ДВФУ — Тренажер по SQL (с отличием)" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Stepik · SQL (с отличием)</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/college/certificate17.jpg" width="300" height="200" loading="lazy" alt="Тест по истории «Народы России во благо Отечества» — 38 баллов" data-lightbox data-caption="4 курс · Тест по истории (История.РФ, 38 баллов)" tabindex="0" role="button" />
+                  <figcaption class="hz-mono">Тест по истории · 38 баллов</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5th Year Easter Egg (hidden until toggled) -->
+          <div class="hz-glass easter-egg" id="fourth-year-certificates" hidden>
+            <div class="hz-mono">Unexpected archive record</div>
+            <h3 class="hz-sec-title easter-title">Сертификаты 5 курса</h3>
+            <p class="easter-copy">Сертификатов нет, есть только Корова-паук. Как Человек-паук, но корова.</p>
+            <img class="easter-img" src="assets/college/spider_cow.jpg" width="1200" height="900" loading="lazy" alt="Корова-паук вместо сертификатов 5 курса" />
+
+            <div class="easter-lock" aria-label="Архивный замок">
+              <p class="lock-label hz-mono">Собери ключ доступа</p>
+              <div class="letter-field" aria-label="Буквы для слова Doctor">
+                <button class="letter-chip letter-chip-d" type="button" data-letter="D" aria-label="Буква D">D</button>
+                <button class="letter-chip letter-chip-o1" type="button" data-letter="o" aria-label="Буква o">o</button>
+                <button class="letter-chip letter-chip-c" type="button" data-letter="c" aria-label="Буква c">c</button>
+                <button class="letter-chip letter-chip-t" type="button" data-letter="t" aria-label="Буква t">t</button>
+                <button class="letter-chip letter-chip-o2" type="button" data-letter="o" aria-label="Буква o">o</button>
+                <button class="letter-chip letter-chip-r" type="button" data-letter="r" aria-label="Буква r">r</button>
+              </div>
+              <p class="lock-progress hz-mono" aria-live="polite">ACCESS KEY: <span id="doctorProgress">_ _ _ _ _ _</span></p>
+            </div>
+
+            <div class="quote-archive" aria-label="Пасхальная цитата" aria-hidden="true">
+              <article class="quote-card">
+                <p class="hz-mono">TRANSMISSION / RU</p>
+                <blockquote>
+                  <p>Сколько секунд в вечности? И пастушок ответил: «Это гора чистого алмаза. Чтобы взобраться на неё, понадобится час, и обойти тоже час. Каждые сто лет прилетает маленькая птичка и точит клюв об алмазную гору. И когда птичка сточит так всю гору, пройдёт первая секунда вечности!» Думаете, это чертовски много времени? Лично я считаю, что это чертовски упрямая птичка!</p>
+                </blockquote>
+                <p class="quote-source hz-mono">— Heaven Sent</p>
+              </article>
+              <article class="quote-card">
+                <p class="hz-mono">TRANSMISSION / EN</p>
+                <blockquote>
+                  <p>DOCTOR: There's this emperor and he asks this shepherd's boy, how many seconds in eternity? And the shepherd's boy says there's this mountain of pure diamond. It takes an hour to climb it, and an hour to go around it! Every hundred years, a little bird comes and sharpens its beak on the diamond mountain. And when the entire mountain is chiselled away, the first second of eternity will have passed! You must think that's a hell of a long time. Personally, I think that's a hell of a bird.</p>
+                </blockquote>
+                <p class="quote-source hz-mono">— Heaven Sent</p>
+              </article>
+            </div>
+
+            <button class="hz-btn-ghost" id="btnCloseFourthYear" type="button">Свернуть и вернуться к архиву ↑</button>
+          </div>
+        </section>
+
+        <!-- SECTION 05: GALLERY -->
+        <section id="gallery" class="hz-section">
+          <div class="hz-sec-head">
+            <div class="hz-mono hz-sec-eye">05 — Галерея</div>
+            <h2 class="hz-sec-title">Фотографии</h2>
+            <p class="hz-sec-lead">Кадры с учебной группы и выездных мероприятий колледжа.</p>
+          </div>
+
+          <div class="hz-glass hz-archive-block">
+            <div class="hz-media-grid hz-gallery-grid">
+              <figure>
+                <img src="assets/college/photo1.jpg" width="600" height="400" loading="lazy" alt="Фотография с группой" data-lightbox data-caption="Фотография с группой · ГПОАУ АО АПК" tabindex="0" role="button" />
+                <figcaption class="hz-mono">Фотография с группой</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/college/photo2.webp" width="600" height="400" loading="lazy" alt="Команда на Медиареальности" data-lightbox data-caption="Команда на Медиареальности" tabindex="0" role="button" />
+                <figcaption class="hz-mono">Команда на Медиареальности</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 06: CONTACT & FOOTER -->
+        <section id="contact" class="hz-section hz-contact">
+          <div class="hz-contact-box">
+            <div class="hz-mono hz-sec-eye">06 — Контакты</div>
+            <h2 class="hz-contact-title">Связь для практики и проектов</h2>
+            <p class="hz-contact-lead">
+              Открыт к учебным проектам, производственной практике, разработке сайтов, Telegram-ботов и документации игровых концептов.
+            </p>
+            <div class="hz-contact-actions">
+              <a class="hz-btn-solid" href="mailto:Gyakustsu@yandex.ru">Написать на Email</a>
+              <a class="hz-btn-ghost" href="https://t.me/MakotoMurasaki" target="_blank" rel="noopener noreferrer">Telegram · @MakotoMurasaki</a>
+              <a class="hz-btn-ghost" href="https://vk.com/matsumotokatsu" target="_blank" rel="noopener noreferrer">VK</a>
+              <button class="hz-btn-ghost" id="btnCopyEmail" type="button">Скопировать Email</button>
+            </div>
+            <p class="hz-mono hz-contact-meta">Почта: Gyakustsu@yandex.ru · ГПОАУ АО АПК (ИСиП)</p>
+          </div>
+
+          <footer class="hz-footer">
+            <span>© 2026 Илья Шиятый · ГПОАУ АО АПК (ИСиП)</span>
+            <nav aria-label="Нижняя навигация">
+              <a href="#top">Профиль</a>
+              <a href="#projects">Проекты</a>
+              <a href="#skills">Навыки</a>
+              <a href="#archive">Сертификаты</a>
+              <a href="#gallery">Галерея</a>
+            </nav>
+          </footer>
+        </section>
+      </main>
+
+      <!-- MOBILE HAZE BOTTOM BAR -->
+      <nav class="hz-mobile-bar" aria-label="Мобильная навигация">
+        <a href="#projects">Проекты</a>
+        <a href="#skills">Навыки</a>
+        <a href="#archive">Архив</a>
+        <a href="#contact">Связь</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- NATIVE PROJECT PREVIEW DIALOG -->
+  <dialog class="hz-dialog project-dialog" id="projectModal" closedby="any" aria-labelledby="modalTitle">
+    <div class="dialog-shell">
+      <div class="dialog-media">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-header">
+          <div>
+            <span class="hz-mono project-tag" id="modalTag">Проект</span>
+            <h3 id="modalTitle">Название проекта</h3>
+          </div>
+          <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть окно">✕</button>
+        </div>
+        <p class="dialog-desc" id="modalDesc"></p>
+        <div class="hz-chip-row dialog-stack" id="modalStack"></div>
+        <div class="dialog-actions">
+          <a class="hz-btn-solid" id="modalOpenLink" href="#" target="_blank" rel="noopener noreferrer">Открыть проект ↗</a>
+          <button class="hz-btn-ghost" id="modalOk" type="button">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE CERTIFICATE / GALLERY LIGHTBOX DIALOG -->
+  <dialog class="hz-dialog gallery-dialog" id="galleryModal" closedby="any" aria-labelledby="galleryCaption">
+    <div class="gallery-dialog-inner">
+      <div class="gallery-dialog-bar">
+        <span class="hz-mono gallery-dialog-count" id="galleryCount">1 / 16</span>
+        <div class="gallery-dialog-controls">
+          <button class="gallery-nav-btn" id="galleryPrev" type="button" aria-label="Предыдущее изображение">←</button>
+          <button class="gallery-nav-btn" id="galleryNext" type="button" aria-label="Следующее изображение">→</button>
+          <button class="gallery-dialog-close" id="galleryClose" type="button" aria-label="Закрыть изображение">✕</button>
+        </div>
+      </div>
+      <img id="galleryModalImg" src="" alt="" />
+      <p class="gallery-dialog-caption hz-mono" id="galleryCaption"></p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+  <script src="vendor/components/cosmic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

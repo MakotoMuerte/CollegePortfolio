@@ -1,0 +1,26 @@
+/* Cosmic Button — визуал.
+   Поставь класс bd-cosmic на любую <button> или <a>. Размер, цвета и шрифт — переменные ниже. */
+.bd-cosmic{
+  --cosmic-h:64px;                 /* высота */
+  --cosmic-px:40px;                /* отступы слева и справа */
+  --cosmic-font:20px;              /* размер текста */
+  --cosmic-bg:#0e0e12;             /* фон в покое */
+  --cosmic-line:#1f1f27;           /* обводка в покое */
+  --cosmic-text:#b9b9c4;           /* текст в покое */
+  --cosmic-glow-a:#5b6cff;         /* свечение */
+  --cosmic-glow-b:#a35bff;
+  position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+  height:var(--cosmic-h);min-width:160px;padding:0 var(--cosmic-px);margin:0;
+  border-radius:999px;border:1px solid var(--cosmic-line);background:var(--cosmic-bg);color:var(--cosmic-text);
+  font-family:"Geist","Helvetica Neue",Arial,sans-serif;font-size:var(--cosmic-font);font-weight:500;letter-spacing:-.01em;line-height:1;
+  text-decoration:none;white-space:nowrap;cursor:pointer;overflow:hidden;isolation:isolate;outline:none;-webkit-tap-highlight-color:transparent;
+  transition:color .35s ease,text-shadow .5s ease,border-color .5s ease,box-shadow .6s ease,transform .25s cubic-bezier(.2,.8,.2,1),letter-spacing .5s ease}
+.bd-cosmic>canvas.bd-cosmic__sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+.bd-cosmic.is-live{color:#fff;letter-spacing:.01em;border-color:rgba(140,150,255,.55);
+  box-shadow:0 0 0 1px rgba(120,130,255,.15),0 0 24px color-mix(in srgb,var(--cosmic-glow-a) 55%,transparent),0 0 70px color-mix(in srgb,var(--cosmic-glow-b) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -10px 30px color-mix(in srgb,var(--cosmic-glow-a) 25%,transparent)}
+.bd-cosmic.is-live{text-shadow:0 0 18px rgba(170,180,255,.75)}
+.bd-cosmic.is-pressed{transform:scale(.97)}
+.bd-cosmic.is-pressed{color:rgba(255,255,255,.4)}
+.bd-cosmic:focus-visible{box-shadow:0 0 0 2px #09090c,0 0 0 4px var(--cosmic-glow-a)}
+.bd-cosmic[disabled],.bd-cosmic[aria-disabled="true"]{opacity:.45;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.bd-cosmic{transition:none}}
