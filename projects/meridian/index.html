@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>МЕРИДИАН — пешие походы по Швейцарии</title>
+<meta name="description" content="Авторские пешие маршруты по Швейцарским Альпам малыми группами. Маттерхорн, Юнгфрау, бирюзовые озёра и тропы, которые не найти в турагентствах.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Onest:wght@300;400;500;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero/desk-ch-matterhorn.jpg" media="(min-width: 901px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero/mob-ch-matterhorn.jpg" media="(max-width: 900px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=18">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e13'/%3E%3Cpath d='M5 24 13 11l4 6 3-4 7 11z' fill='none' stroke='%23e8c37e' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="#">МЕРИДИАН<span class="logo__dot"></span></a>
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="#trips">Маршруты</a>
+    <a href="#format">Формат</a>
+    <a href="#about">О клубе</a>
+    <a href="#reviews">Отзывы</a>
+  </nav>
+  <a class="header-cta" href="#contact">Подобрать поход</a>
+</header>
+
+<!-- ================= HERO ================= -->
+<!-- 12 швейцарских мест (2026-07-18), 2К без пережатия: desk-ch-* 2048px / mob-ch-* 1080x1920.
+     Названия мест — отдельный синхронный Swiper поверх путешественника (Controller в main.js). -->
+<section class="hero" aria-label="Пешие маршруты по Швейцарским Альпам">
+  <div class="swiper" data-hero-swiper>
+    <div class="swiper-wrapper">
+
+      <!-- matterhorn -->
+      <div class="swiper-slide">
+        <div class="hero__media" data-swiper-parallax="18%">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/hero/mob-ch-matterhorn.jpg">
+            <img class="hero__img" data-depth="7" src="assets/img/hero/desk-ch-matterhorn.jpg" alt="Маттерхорн над тропой, Церматт" fetchpriority="high">
+          </picture>
+          <div class="hero__shade"></div>
+        </div>
+      </div>
+
+      <!-- oeschinensee -->
+      <div class="swiper-slide">
+        <div class="hero__media" data-swiper-parallax="18%">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/hero/mob-ch-oeschinensee.jpg">
+            <img class="hero__img" data-depth="7" src="assets/img/hero/desk-ch-oeschinensee.jpg" alt="Бирюзовое озеро Эшинензее" loading="lazy">
+          </picture>
+          <div class="hero__shade"></div>
+        </div>
+      </div>
+
+      <!-- grindelwald -->
+      <div class="swiper-slide">
+        <div class="hero__media" data-swiper-parallax="18%">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/hero/mob-ch-grindelwald.jpg">
+            <img class="hero__img" data-depth="7" src="assets/img/hero/desk-ch-grindelwald.jpg" alt="Айгер над Гриндельвальдом" loading="lazy">
+          </picture>
+          <div class="hero__shade"></div>
+        </div>
+      </div>
+
+      <!-- bachalpsee -->
+      <div class="swiper-slide">
+        <div class="hero__media" data-swiper-parallax="18%">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/hero/mob-ch-bachalpsee.jpg">
+            <img class="hero__img" data-depth="7" src="assets/img/hero/desk-ch-bachalpsee.jpg" alt="Отражение вершин в Бахальпзее" loading="lazy">
+          </picture>
+          <div class="hero__shade"></div>
+        </div>
+      </div>
+
+      <!-- gornergrat -->
+      <div class="swiper-slide">
+        <div class="hero__media" data-swiper-parallax="18%">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/hero/mob-ch-gornergrat.jpg">
+            <img class="hero__img" data-depth="7" src="assets/img/hero/desk-ch-gornergrat.jpg" alt="Маттерхорн с Горнерграта" loading="lazy">
+          </picture>
+          <div class="hero__shade"></div>
+        </div>
+      </div>
+
+      <!-- lauterbrunnen -->
+      <div class="swiper-slide">
+        <div class="hero__media" data-swiper-parallax="18%">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/hero/mob-ch-lauterbrunnen.jpg">
+            <img class="hero__img" data-depth="7" src="assets/img/hero/desk-ch-lauterbrunnen.jpg" alt="Долина водопадов Лаутербруннен" loading="lazy">
+          </picture>
+          <div class="hero__shade"></div>
+        </div>
+      </div>
+
+      <!-- jungfrau -->
+      <div class="swiper-slide">
+        <div class="hero__media" data-swiper-parallax="18%">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/hero/mob-ch-jungfrau.jpg">
+            <img class="hero__img" data-depth="7" src="assets/img/hero/desk-ch-jungfrau.jpg" alt="Массив Юнгфрау" loading="lazy">
+          </picture>
+          <div class="hero__shade"></div>
+        </div>
+      </div>
+
+      <!-- seealpsee -->
+      <div class="swiper-slide">
+        <div class="hero__media" data-swiper-parallax="18%">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/hero/mob-ch-seealpsee.jpg">
+            <img class="hero__img" data-depth="7" src="assets/img/hero/desk-ch-seealpsee.jpg" alt="Зеальпзее в массиве Альпштайн" loading="lazy">
+          </picture>
+          <div class="hero__shade"></div>
+        </div>
+      </div>
+
+      <!-- aletsch -->
+      <div class="swiper-slide">
+        <div class="hero__media" data-swiper-parallax="18%">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/hero/mob-ch-aletsch.jpg">
+            <img class="hero__img" data-depth="7" src="assets/img/hero/desk-ch-aletsch.jpg" alt="Алечский ледник" loading="lazy">
+          </picture>
+          <div class="hero__shade"></div>
+        </div>
+      </div>
+
+      <!-- schilthorn -->
+      <div class="swiper-slide">
+        <div class="hero__media" data-swiper-parallax="18%">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/hero/mob-ch-schilthorn.jpg">
+            <img class="hero__img" data-depth="7" src="assets/img/hero/desk-ch-schilthorn.jpg" alt="Хребет Шильтхорн над облаками" loading="lazy">
+          </picture>
+          <div class="hero__shade"></div>
+        </div>
+      </div>
+
+      <!-- pilatus -->
+      <div class="swiper-slide">
+        <div class="hero__media" data-swiper-parallax="18%">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/hero/mob-ch-pilatus.jpg">
+            <img class="hero__img" data-depth="7" src="assets/img/hero/desk-ch-pilatus.jpg" alt="Панорама с горы Пилатус" loading="lazy">
+          </picture>
+          <div class="hero__shade"></div>
+        </div>
+      </div>
+
+      <!-- creuxduvan -->
+      <div class="swiper-slide">
+        <div class="hero__media" data-swiper-parallax="18%">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/hero/mob-ch-creuxduvan.jpg">
+            <img class="hero__img" data-depth="7" src="assets/img/hero/desk-ch-creuxduvan.jpg" alt="Скальный цирк Крё-дю-Ван" loading="lazy">
+          </picture>
+          <div class="hero__shade"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- рамка-паспарту по краю hero (перенос из «Журнала») -->
+  <div class="hero__frame" aria-hidden="true"></div>
+
+  <!-- золотой ореол + вращающийся компас за спиной путешественника (перенос из c1) -->
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__compass" aria-hidden="true">
+    <svg width="690" height="690" viewBox="0 0 690 690"><circle cx="345.0" cy="345.0" r="300" fill="none" stroke="rgba(238,241,238,.5)" stroke-width="1.4"/><line x1="345.0" y1="45.0" x2="345.0" y2="67.0" stroke="rgba(238,241,238,.85)" stroke-width="2"/><line x1="422.6" y1="55.2" x2="419.5" y2="66.8" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="495.0" y1="85.2" x2="489.0" y2="95.6" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="557.1" y1="132.9" x2="541.6" y2="148.4" stroke="rgba(238,241,238,.85)" stroke-width="2"/><line x1="604.8" y1="195.0" x2="594.4" y2="201.0" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="634.8" y1="267.4" x2="623.2" y2="270.5" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="645.0" y1="345.0" x2="623.0" y2="345.0" stroke="rgba(238,241,238,.85)" stroke-width="2"/><line x1="634.8" y1="422.6" x2="623.2" y2="419.5" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="604.8" y1="495.0" x2="594.4" y2="489.0" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="557.1" y1="557.1" x2="541.6" y2="541.6" stroke="rgba(238,241,238,.85)" stroke-width="2"/><line x1="495.0" y1="604.8" x2="489.0" y2="594.4" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="422.6" y1="634.8" x2="419.5" y2="623.2" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="345.0" y1="645.0" x2="345.0" y2="623.0" stroke="rgba(238,241,238,.85)" stroke-width="2"/><line x1="267.4" y1="634.8" x2="270.5" y2="623.2" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="195.0" y1="604.8" x2="201.0" y2="594.4" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="132.9" y1="557.1" x2="148.4" y2="541.6" stroke="rgba(238,241,238,.85)" stroke-width="2"/><line x1="85.2" y1="495.0" x2="95.6" y2="489.0" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="55.2" y1="422.6" x2="66.8" y2="419.5" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="45.0" y1="345.0" x2="67.0" y2="345.0" stroke="rgba(238,241,238,.85)" stroke-width="2"/><line x1="55.2" y1="267.4" x2="66.8" y2="270.5" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="85.2" y1="195.0" x2="95.6" y2="201.0" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="132.9" y1="132.9" x2="148.4" y2="148.4" stroke="rgba(238,241,238,.85)" stroke-width="2"/><line x1="195.0" y1="85.2" x2="201.0" y2="95.6" stroke="rgba(238,241,238,.6)" stroke-width="1"/><line x1="267.4" y1="55.2" x2="270.5" y2="66.8" stroke="rgba(238,241,238,.6)" stroke-width="1"/><text x="345.0" y="85.0" text-anchor="middle" dominant-baseline="central" fill="#e8c37e" font-family="Unbounded" font-weight="700" font-size="24">С</text><text x="605.0" y="345.0" text-anchor="middle" dominant-baseline="central" fill="rgba(238,241,238,.95)" font-family="Unbounded" font-weight="700" font-size="24">В</text><text x="345.0" y="605.0" text-anchor="middle" dominant-baseline="central" fill="rgba(238,241,238,.95)" font-family="Unbounded" font-weight="700" font-size="24">Ю</text><text x="85.0" y="345.0" text-anchor="middle" dominant-baseline="central" fill="rgba(238,241,238,.95)" font-family="Unbounded" font-weight="700" font-size="24">З</text></svg>
+  </div>
+  <div class="hero__needle" aria-hidden="true"></div>
+
+  <!-- статичный путешественник: НЕ листается со слайдами, всегда поверх фото -->
+  <div class="hero__traveler" aria-hidden="true">
+    <img src="assets/img/traveler.png" alt="">
+  </div>
+
+  <!-- кикер: что это за проект -->
+  <p class="hero__kicker">Клуб пеших походов по Швейцарии</p>
+
+  <!-- названия мест: слой НАД путешественником, листается синхронно со слайдами -->
+  <div class="swiper hero__titles" data-title-swiper aria-hidden="true">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><span>МАТТЕРХОРН</span></div>
+      <div class="swiper-slide"><span>ЭШИНЕНЗЕЕ</span></div>
+      <div class="swiper-slide"><span>ГРИНДЕЛЬВАЛЬД</span></div>
+      <div class="swiper-slide"><span>БАХАЛЬПЗЕЕ</span></div>
+      <div class="swiper-slide"><span>ГОРНЕРГРАТ</span></div>
+      <div class="swiper-slide"><span>ЛАУТЕРБРУННЕН</span></div>
+      <div class="swiper-slide"><span>ЮНГФРАУ</span></div>
+      <div class="swiper-slide"><span>ЗЕАЛЬПЗЕЕ</span></div>
+      <div class="swiper-slide"><span>АЛЕЧСКИЙ ЛЕДНИК</span></div>
+      <div class="swiper-slide"><span>ШИЛЬТХОРН</span></div>
+      <div class="swiper-slide"><span>ПИЛАТУС</span></div>
+      <div class="swiper-slide"><span>КРЁ-ДЮ-ВАН</span></div>
+    </div>
+  </div>
+
+  <!-- нижняя панель: кнопки записи/подробнее (слева) + стрелки (справа); счётчик/бары скрыты -->
+  <div class="hero__ui">
+    <div class="hero__cta">
+      <a class="btn btn--solid" href="#contact">Записаться</a>
+      <button class="btn btn--ghost" type="button" data-hero-more>Узнать подробнее о маршруте</button>
+    </div>
+    <div class="hero__count"><span data-hero-cur>01</span><i>/ 12</i></div>
+    <div class="hero__bars" data-hero-bars>
+      <button class="hbar" data-hero-goto="0" aria-label="Слайд 1"><b></b></button>
+      <button class="hbar" data-hero-goto="1" aria-label="Слайд 2"><b></b></button>
+      <button class="hbar" data-hero-goto="2" aria-label="Слайд 3"><b></b></button>
+      <button class="hbar" data-hero-goto="3" aria-label="Слайд 4"><b></b></button>
+      <button class="hbar" data-hero-goto="4" aria-label="Слайд 5"><b></b></button>
+      <button class="hbar" data-hero-goto="5" aria-label="Слайд 6"><b></b></button>
+      <button class="hbar" data-hero-goto="6" aria-label="Слайд 7"><b></b></button>
+      <button class="hbar" data-hero-goto="7" aria-label="Слайд 8"><b></b></button>
+      <button class="hbar" data-hero-goto="8" aria-label="Слайд 9"><b></b></button>
+      <button class="hbar" data-hero-goto="9" aria-label="Слайд 10"><b></b></button>
+      <button class="hbar" data-hero-goto="10" aria-label="Слайд 11"><b></b></button>
+      <button class="hbar" data-hero-goto="11" aria-label="Слайд 12"><b></b></button>
+    </div>
+    <div class="hero__arrows">
+      <button class="harr" data-hero-prev aria-label="Предыдущее место"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="harr" data-hero-next aria-label="Следующее место"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+
+  <div class="hero__scrollhint" aria-hidden="true"><span></span>листайте вниз</div>
+</section>
+
+<!-- ================= О КЛУБЕ ================= -->
+<section class="about" id="about">
+  <div class="container">
+    <span class="eyebrow" data-reveal>Клуб пеших походов по Швейцарии — c 2020 года</span>
+    <h2 class="about__title" data-reveal>Мы водим небольшие группы по тропам Швейцарских Альп — туда, где горы стоят вплотную, а связь заканчивается</h2>
+    <p class="about__text" data-reveal>МЕРИДИАН — это не турагентство. Каждый маршрут мы сначала проходим сами: ночуем в горных хижинах, сверяем расписание с погодой и подъёмниками, ищем тропы с лучшими видами на Маттерхорн и Юнгфрау. Потом берём с собой десять человек — и показываем Альпы так, как их видят те, кто ходит пешком.</p>
+    <div class="stub-stats" data-reveal>
+      <div class="stat"><b>6</b><span>лет клубу</span></div>
+      <div class="stat"><b>40+</b><span>маршрутов</span></div>
+      <div class="stat"><b>140+</b><span>походов</span></div>
+      <div class="stat"><b>1 900</b><span>участников</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЭКСПЕДИЦИИ ================= -->
+<section class="trips" id="trips">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Ближайшие походы</span>
+      <h2 class="sec-title">Куда идём в этом сезоне</h2>
+    </div>
+    <div class="trips__grid">
+      <article class="trip" data-reveal data-route="matterhorn" tabindex="0" role="button" aria-label="Открыть подробности маршрута">
+        <div class="trip__media"><img src="assets/img/hero/desk-ch-matterhorn.jpg" alt="Маттерхорн, Церматт" loading="lazy"><span class="trip__tag">Церматт</span></div>
+        <div class="trip__body">
+          <h3 class="trip__name">Тропа пяти озёр вокруг Маттерхорна</h3>
+          <p class="trip__meta">6 дней — июль 2027 — группа до 10</p>
+          <div class="trip__foot"><span class="trip__price">от 145 000 ₽</span><span class="trip__link">Подробнее →</span></div>
+        </div>
+      </article>
+      <article class="trip" data-reveal data-route="oeschinensee" tabindex="0" role="button" aria-label="Открыть подробности маршрута">
+        <div class="trip__media"><img src="assets/img/hero/desk-ch-oeschinensee.jpg" alt="Эшинензее, Кандерштег" loading="lazy"><span class="trip__tag">Кандерштег</span></div>
+        <div class="trip__body">
+          <h3 class="trip__name">Эшинензее: бирюзовые озёра Бернских Альп</h3>
+          <p class="trip__meta">5 дней — август 2026 — группа до 8</p>
+          <div class="trip__foot"><span class="trip__price">от 128 000 ₽</span><span class="trip__link">Подробнее →</span></div>
+        </div>
+      </article>
+      <article class="trip" data-reveal data-route="bachalpsee" tabindex="0" role="button" aria-label="Открыть подробности маршрута">
+        <div class="trip__media"><img src="assets/img/hero/desk-ch-bachalpsee.jpg" alt="Бахальпзее, Гриндельвальд" loading="lazy"><span class="trip__tag">Гриндельвальд</span></div>
+        <div class="trip__body">
+          <h3 class="trip__name">First и Бахальпзее: тропа под Айгером</h3>
+          <p class="trip__meta">6 дней — сентябрь 2026 — группа до 10</p>
+          <div class="trip__foot"><span class="trip__price">от 138 000 ₽</span><span class="trip__link">Подробнее →</span></div>
+        </div>
+      </article>
+      <article class="trip" data-reveal data-route="lauterbrunnen" tabindex="0" role="button" aria-label="Открыть подробности маршрута">
+        <div class="trip__media"><img src="assets/img/hero/desk-ch-lauterbrunnen.jpg" alt="Долина Лаутербруннен" loading="lazy"><span class="trip__tag">Лаутербруннен</span></div>
+        <div class="trip__body">
+          <h3 class="trip__name">Долина 72 водопадов: Венген и Мюррен</h3>
+          <p class="trip__meta">7 дней — июнь 2027 — группа до 10</p>
+          <div class="trip__foot"><span class="trip__price">от 152 000 ₽</span><span class="trip__link">Подробнее →</span></div>
+        </div>
+      </article>
+      <article class="trip" data-reveal data-route="aletsch" tabindex="0" role="button" aria-label="Открыть подробности маршрута">
+        <div class="trip__media"><img src="assets/img/hero/desk-ch-aletsch.jpg" alt="Алечский ледник" loading="lazy"><span class="trip__tag">Вале</span></div>
+        <div class="trip__body">
+          <h3 class="trip__name">Вдоль Алечского ледника: самый длинный лёд Альп</h3>
+          <p class="trip__meta">6 дней — август 2027 — группа до 8</p>
+          <div class="trip__foot"><span class="trip__price">от 168 000 ₽</span><span class="trip__link">Подробнее →</span></div>
+        </div>
+      </article>
+      <article class="trip" data-reveal data-route="seealpsee" tabindex="0" role="button" aria-label="Открыть подробности маршрута">
+        <div class="trip__media"><img src="assets/img/hero/desk-ch-seealpsee.jpg" alt="Зеальпзее, Альпштайн" loading="lazy"><span class="trip__tag">Аппенцелль</span></div>
+        <div class="trip__body">
+          <h3 class="trip__name">Альпштайн: Зеальпзее и хребет Эбенальп</h3>
+          <p class="trip__meta">5 дней — июль 2027 — группа до 10</p>
+          <div class="trip__foot"><span class="trip__price">от 122 000 ₽</span><span class="trip__link">Подробнее →</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ФОРМАТ ================= -->
+<section class="format" id="format">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Как это устроено</span>
+      <h2 class="sec-title">Экспедиция, а не экскурсия</h2>
+    </div>
+    <ol class="format__list">
+      <li class="format__item" data-reveal>
+        <span class="format__num">01</span>
+        <h3>Группы до десяти человек</h3>
+        <p>Никаких автобусов и флажков. Едем одной командой: к концу поездки все знакомы по именам, а половина возвращается с нами в следующую страну.</p>
+      </li>
+      <li class="format__item" data-reveal>
+        <span class="format__num">02</span>
+        <h3>Авторские маршруты</h3>
+        <p>Каждый маршрут собран вручную и пройден основателями клуба. Локации, куда не доезжают туристы, и время, рассчитанное под свет, а не под график автобуса.</p>
+      </li>
+      <li class="format__item" data-reveal>
+        <span class="format__num">03</span>
+        <h3>Гид-фотограф в каждой поездке</h3>
+        <p>Вернётесь не с сотней одинаковых селфи, а с кадрами, которые не стыдно повесить на стену. Съёмка и обработка входят в стоимость.</p>
+      </li>
+      <li class="format__item" data-reveal>
+        <span class="format__num">04</span>
+        <h3>Всё включено, кроме перелёта</h3>
+        <p>Жильё, транспорт внутри страны, питание, страховка и вся логистика — наша забота. Ваше дело — собрать рюкзак и прилететь.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= ОТЗЫВЫ ================= -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Отзывы</span>
+      <h2 class="sec-title">Что говорят после возвращения</h2>
+    </div>
+    <div class="reviews__grid">
+      <blockquote class="review" data-reveal>
+        <p>«Я боялась, что не дойду — но темп подобрали под группу, и на тропе пяти озёр я стояла напротив Маттерхорна и не верила, что это наяву».</p>
+        <footer><b>Анна</b><span>Церматт, июль 2025</span></footer>
+      </blockquote>
+      <blockquote class="review" data-reveal>
+        <p>«Ходил в горы сам, но здесь другое: хижины забронированы, погода просчитана, а гид знает, с какой точки Эшинензее самое бирюзовое. Осталось только идти и смотреть».</p>
+        <footer><b>Дмитрий</b><span>Кандерштег, август 2025</span></footer>
+      </blockquote>
+      <blockquote class="review" data-reveal>
+        <p>«В Альпах расписание диктует погода. Утром зарядил дождь — команда развернула маршрут на Бахальпзее, и это был лучший день похода».</p>
+        <footer><b>Мария и Олег</b><span>Гриндельвальд, сентябрь 2025</span></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ФОТОЛЕНТА ================= -->
+<section class="gallery" id="gallery" aria-label="Фотографии из походов по Швейцарии">
+  <div class="marquee" data-reveal>
+    <div class="marquee__track">
+      <img src="assets/img/hero/desk-ch-gornergrat.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-oeschinensee.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-lauterbrunnen.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-bachalpsee.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-seealpsee.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-aletsch.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-schilthorn.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-creuxduvan.jpg" alt="" loading="lazy">
+      <!-- дубль для бесшовной ленты -->
+      <img src="assets/img/hero/desk-ch-gornergrat.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-oeschinensee.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-lauterbrunnen.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-bachalpsee.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-seealpsee.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-aletsch.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-schilthorn.jpg" alt="" loading="lazy">
+      <img src="assets/img/hero/desk-ch-creuxduvan.jpg" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA / ФОРМА ================= -->
+<section class="contact" id="contact">
+  <div class="contact__bg" style="background-image:url('assets/img/hero/desk-ch-gornergrat.jpg')"></div>
+  <div class="container contact__inner">
+    <div class="contact__head" data-reveal>
+      <span class="eyebrow">Подобрать поездку</span>
+      <h2 class="sec-title">Расскажите, куда хотите пойти — соберём маршрут под вашу группу</h2>
+      <p class="contact__note">Ответим в течение дня, расскажем про даты, состав группы и что взять с собой.</p>
+    </div>
+    <form class="contact__form" data-contact-form data-reveal>
+      <label class="field"><span>Ваше имя</span><input type="text" name="name" required placeholder="Как к вам обращаться"></label>
+      <label class="field"><span>Телефон или Telegram</span><input type="text" name="phone" required placeholder="+7 900 000-00-00"></label>
+      <label class="field"><span>Куда хочется</span><input type="text" name="place" placeholder="Например, Исландия или «сам не знаю, удивите»"></label>
+      <button class="btn btn--solid contact__submit" type="submit">Отправить заявку</button>
+      <p class="contact__consent">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+      <p class="contact__done" hidden>Заявка отправлена. Свяжемся с вами в течение дня — проверяйте мессенджеры.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a class="logo" href="#">МЕРИДИАН<span class="logo__dot"></span></a>
+      <p>Клуб пеших походов по Швейцарии.<br>Тропы, которые не продаются в турагентствах.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Навигация по сайту">
+      <a href="#trips">Маршруты</a>
+      <a href="#format">Формат</a>
+      <a href="#about">О клубе</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+    <div class="footer__contacts">
+      <a href="tel:+79000000000">+7 900 000-00-00</a>
+      <a href="mailto:hello@meridian.club">hello@meridian.club</a>
+      <div class="footer__social">
+        <a href="#" aria-label="Telegram">TG</a>
+        <a href="#" aria-label="VK">VK</a>
+        <a href="#" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© 2020–2026 МЕРИДИАН</span>
+    <span>Демо-сайт — фотографии Unsplash</span>
+  </div>
+</footer>
+
+<!-- ================= МОДАЛКА МАРШРУТА ================= -->
+<div class="rmodal" data-route-modal hidden aria-hidden="true">
+  <div class="rmodal__overlay" data-route-close></div>
+  <div class="rmodal__card" role="dialog" aria-modal="true" aria-labelledby="rm-title">
+    <div class="rmodal__bg" data-rm-bg aria-hidden="true"></div>
+    <button class="rmodal__x" type="button" data-route-close aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="rmodal__media">
+      <div class="swiper rmodal__gallery" data-rm-swiper>
+        <div class="swiper-wrapper" data-rm-track></div>
+      </div>
+      <button class="rmodal__garr rmodal__garr--prev" type="button" data-rm-prev aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="rmodal__garr rmodal__garr--next" type="button" data-rm-next aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="rmodal__gdots" data-rm-dots></div>
+      <span class="rmodal__tag" data-rm-tag></span>
+    </div>
+    <div class="rmodal__body">
+      <h3 class="rmodal__title" id="rm-title" data-rm-title></h3>
+      <p class="rmodal__meta" data-rm-meta></p>
+      <p class="rmodal__lead" data-rm-lead></p>
+      <div class="rmodal__cols">
+        <div class="rmodal__col">
+          <h4 class="rmodal__h4">Маршрут по дням</h4>
+          <ol class="rmodal__days" data-rm-days></ol>
+        </div>
+        <div class="rmodal__col">
+          <h4 class="rmodal__h4">Что включено</h4>
+          <ul class="rmodal__incl" data-rm-incl></ul>
+        </div>
+      </div>
+      <div class="rmodal__foot">
+        <span class="rmodal__price" data-rm-price></span>
+        <a class="btn btn--solid" href="#contact" data-route-book>Записаться на маршрут</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/swiper-bundle.min.js"></script>
+<script src="assets/js/main.js?v=5"></script>
+</body>
+</html>
